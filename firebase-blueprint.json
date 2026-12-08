@@ -2,29 +2,33 @@
   "entities": {
     "Video": {
       "title": "Video Metadata",
-      "description": "Metadata for uploaded or imported videos.",
+      "description": "Metadata for uploaded or imported videos (no PII stored; public videos are visible across devices).",
       "type": "object",
       "properties": {
-        "userId": { "type": "string", "description": "UID of the owner." },
+        "userId": { "type": "string", "maxLength": 128, "description": "UID of the owner." },
+        "uploaderName": { "type": "string", "maxLength": 100, "description": "Display name of the uploader." },
+        "authProvider": { "type": "string", "enum": ["google", "facebook", "telegram", "email", "guest"], "maxLength": 32 },
+        "visibility": { "type": "string", "enum": ["public", "private"], "maxLength": 20 },
         "title": { "type": "string", "maxLength": 200 },
         "category": { "type": "string", "maxLength": 100 },
         "desc": { "type": "string", "maxLength": 2000 },
-        "url": { "type": "string", "format": "uri" },
-        "cloudUrl": { "type": "string", "format": "uri" },
+        "url": { "type": "string", "format": "uri", "maxLength": 2000 },
+        "cloudUrl": { "type": "string", "format": "uri", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
         "sizeFormatted": { "type": "string", "maxLength": 50 },
         "sizeBytes": { "type": "integer" },
         "source": { "type": "string", "maxLength": 50 },
         "duration": { "type": "string", "maxLength": 20 },
-        "thumbnail": { "type": "string" },
+        "thumbnail": { "type": "string", "maxLength": 100000 },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["userId", "title", "url", "createdAt"]
+      "required": ["userId", "title", "url", "visibility", "createdAt"]
     }
   },
   "firestore": {
     "/videos/{videoId}": {
       "schema": "Video",
-      "description": "Global video metadata collection."
+      "description": "Video metadata collection supporting public viewing by all users and private owner-only videos."
     }
   }
 }

@@ -2,51 +2,88 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Default Deny
+    // Global Safety Net - Default Deny
     match /{document=**} {
       allow read, write: if false;
     }
 
     // --- Global Helpers ---
-    function isSignedIn() { return request.auth != null; }
-    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
-    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
-    function incoming() { return request.resource.data; }
-    function existing() { return resource.data; }
+    function isSignedIn() {
+      return request.auth != null;
+    }
 
-    // --- Entity Validations ---
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Entity Validation Blueprint ---
     function isValidVideo(data) {
-      return data.keys().hasAll(['userId', 'title', 'url', 'createdAt']) &&
+      return data.keys().hasAll(['userId', 'title', 'url', 'visibility', 'createdAt']) &&
              data.keys().hasOnly([
-               'userId', 'title', 'category', 'desc', 'url', 'cloudUrl', 
-               'sizeFormatted', 'sizeBytes', 'source', 'duration', 'thumbnail', 'createdAt'
+               'userId', 'uploaderName', 'authProvider', 'visibility',
+               'title', 'category', 'desc', 'url', 'cloudUrl', 'storagePath',
+               'sizeFormatted', 'sizeBytes', 'source', 'duration',
+               'thumbnail', 'createdAt'
              ]) &&
-             data.userId == request.auth.uid &&
-             data.title is string && data.title.size() <= 200 &&
-             (data.get('category', '') is string && data.get('category', '').size() <= 100) &&
-             (data.get('desc', '') is string && data.get('desc', '').size() <= 2000) &&
-             data.url is string && data.url.size() <= 1000 &&
-             data.createdAt == request.time;
+             data.userId is string && data.userId.size() <= 128 && data.userId == request.auth.uid &&
+             (!('uploaderName' in data) || (data.uploaderName is string && data.uploaderName.size() <= 100)) &&
+             (!('authProvider' in data) || (data.authProvider in ['google', 'facebook', 'telegram', 'email', 'guest'])) &&
+             data.visibility in ['public', 'private'] &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
+             (!('category' in data) || (data.category is string && data.category.size() <= 100)) &&
+             (!('desc' in data) || (data.desc is string && data.desc.size() <= 2000)) &&
+             data.url is string && data.url.size() > 0 && data.url.size() <= 2000 &&
+             (!('cloudUrl' in data) || (data.cloudUrl is string && data.cloudUrl.size() <= 2000)) &&
+             (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 500)) &&
+             (!('sizeFormatted' in data) || (data.sizeFormatted is string && data.sizeFormatted.size() <= 50)) &&
+             (!('sizeBytes' in data) || (data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 1073741824)) &&
+             (!('source' in data) || (data.source is string && data.source.size() <= 50)) &&
+             (!('duration' in data) || (data.duration is string && data.duration.size() <= 20)) &&
+             (!('thumbnail' in data) || (data.thumbnail is string && data.thumbnail.size() <= 100000)) &&
+             data.createdAt is timestamp;
     }
 
     // --- Video Collection Rules ---
     match /videos/{videoId} {
-      allow get: if isSignedIn() && existing().userId == request.auth.uid;
-      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
-      
-      allow create: if isSignedIn() && isValidId(videoId) && isValidVideo(incoming());
-      
-      allow update: if isSignedIn() && 
-                      isOwner(existing().userId) && 
+      // Public videos can be watched by anyone; private videos only by their owner
+      allow get: if isValidId(videoId) && (
+        existing().visibility == 'public' ||
+        isOwner(existing().userId)
+      );
+
+      allow list: if resource.data.visibility == 'public' ||
+                    (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                      isValidId(videoId) &&
+                      isValidVideo(incoming()) &&
+                      incoming().createdAt == request.time;
+
+      allow update: if isSignedIn() &&
+                      isValidId(videoId) &&
+                      isOwner(existing().userId) &&
                       isValidVideo(incoming()) &&
                       incoming().userId == existing().userId &&
                       incoming().createdAt == existing().createdAt &&
-                      // Action: Edit metadata
                       incoming().diff(existing()).affectedKeys().hasOnly([
-                        'title', 'category', 'desc', 'thumbnail', 'duration'
+                        'title', 'category', 'desc', 'visibility', 'thumbnail', 'duration'
                       ]);
-                      
-      allow delete: if isSignedIn() && isOwner(existing().userId);
+
+      allow delete: if isSignedIn() &&
+                      isValidId(videoId) &&
+                      isOwner(existing().userId);
     }
   }
 }

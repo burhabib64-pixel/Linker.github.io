@@ -10,2587 +10,2077 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts for Bengali and English -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: rgba(18, 24, 38, 0.85);
-      --bg-card-hover: rgba(28, 36, 56, 0.95);
-      --bg-input: #0f172a;
-      --border-color: rgba(255, 255, 255, 0.1);
-      --border-active: #3b82f6;
+      --bg: #090d16;
+      --surface: #0f1624;
+      --card: rgba(17, 24, 39, 0.9);
+      --input: #0b1220;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-      --accent-cyan: #06b6d4;
-      --accent-emerald: #10b981;
-      --accent-rose: #f43f5e;
-      --accent-amber: #f59e0b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-glow: 0 0 35px rgba(59, 130, 246, 0.25);
+      --primary-grad: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    input, textarea, select, button {
-      font-family: inherit;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    input, textarea, select, button { font-family: inherit; }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #25334d;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3b82f6;
-    }
-
-    /* Header */
+    /* Header: 3-Zone Single-Row */
     header {
-      background: rgba(9, 13, 22, 0.9);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
+      background: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: 14px 24px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: inherit;
     }
 
     .logo-badge {
-      width: 44px;
-      height: 44px;
-      background: var(--primary-gradient);
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      background: var(--primary-grad);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
       flex-shrink: 0;
     }
 
-    .logo-badge svg {
-      width: 24px;
-      height: 24px;
-      fill: #ffffff;
-    }
+    .logo-badge svg { width: 17px; height: 17px; fill: #fff; }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+    .brand-title span { color: #60a5fa; }
 
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .top-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
-      line-height: 1.2;
+      gap: 18px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .top-nav::-webkit-scrollbar { display: none; }
 
-    .brand-text h1 span {
-      background: var(--primary-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-text p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .nav-link-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
       font-weight: 600;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399;
+      padding: 5px 2px;
       cursor: pointer;
-      transition: all 0.2s ease;
       white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s, border-color 0.15s;
     }
+    .nav-link-btn:hover { color: var(--text); }
+    .nav-link-btn.active { color: #fff; border-bottom-color: var(--primary); }
 
-    .status-chip:hover {
-      background: rgba(16, 185, 129, 0.2);
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .auth-user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 6px 4px 9px;
+      border-radius: 9px;
     }
+    .auth-user-pill.visible { display: flex; }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
+    .user-avatar-wrap {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      overflow: hidden;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #93c5fd;
       flex-shrink: 0;
     }
-
-    .status-dot.local {
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    .status-dot.warning {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
-    }
-
-    @media (max-width: 640px) {
-      header {
-        padding: 12px 16px;
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .brand-wrap {
-        width: 100%;
-      }
-      .header-actions {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .status-chip {
-        flex: 1 1 100%;
-        justify-content: center;
-      }
-      .header-actions .btn {
-        flex: 1;
-      }
-    }
+    .user-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .user-meta-mini { display: flex; flex-direction: column; line-height: 1.1; max-width: 110px; }
+    .user-name-text { font-size: 0.78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-provider-text { font-size: 0.66rem; color: #60a5fa; text-transform: capitalize; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.2s ease;
       text-decoration: none;
-      font-family: inherit;
+      white-space: nowrap;
+      transition: opacity 0.15s, background 0.15s;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-grad); color: #fff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
 
-    .btn-primary {
-      background: var(--primary-gradient);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-    }
+    /* Views */
+    .app-view { display: none; flex: 1; width: 100%; }
+    .app-view.active { display: flex; flex-direction: column; }
 
-    .btn-primary:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--border-color);
-      color: var(--text-main);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Container Layout */
-    .app-main {
-      flex: 1;
-      max-width: 1600px;
+    /* Home Page */
+    .home-container {
+      max-width: 1440px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 1100px) {
-      .app-main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Cards */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Notice Banner */
-    .notice-bar {
-      grid-column: 1 / -1;
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: var(--radius-md);
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .notice-bar-content {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .notice-badge {
-      background: var(--primary);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .notice-bar p {
-      font-size: 0.875rem;
-      color: var(--text-main);
-    }
-
-    /* Theater / Player */
-    .player-section {
+      padding: 20px 24px 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
+    .home-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .home-toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .home-toolbar-top h1 {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .home-count-stat { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .home-count-stat strong { color: var(--text); }
+
+    .home-search-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .home-search-box { position: relative; flex: 1; min-width: 220px; display: flex; align-items: center; }
+
+    .home-search-input {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 10px 38px;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .home-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25); }
+    .home-search-icon { position: absolute; left: 13px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+
+    .home-search-clear {
+      position: absolute;
+      right: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-sort-select {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .home-category-bar { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+    .home-category-bar::-webkit-scrollbar { display: none; }
+
+    .home-cat-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .home-cat-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+    .home-cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+
+    .home-video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s;
+    }
+    .home-video-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+    .home-card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0b1220 0%, #172554 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .home-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .home-card-fallback { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #93c5fd; }
+
+    .home-card-duration {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      background: rgba(9, 13, 22, 0.88);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .home-card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .home-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .home-card-meta-line {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 40px 20px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-empty-state.visible { display: flex; }
+    .home-empty-state p { font-size: 0.86rem; color: var(--muted); max-width: 420px; }
+
+    .skeleton-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+    .skeleton-thumb { aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.05); }
+    .skeleton-lines { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .skeleton-line { height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); }
+
+    /* Watch & Upload Studio */
+    .studio-top-bar {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-main {
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 24px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+    }
+
+    .player-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
     .cinema-box {
       position: relative;
       background: #000;
-      border-radius: var(--radius-lg);
+      border-radius: var(--r-lg);
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
       aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .cinema-box video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 
-    .cinema-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-    }
-
-    /* Custom Player Controls */
-    .video-overlay-controls {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
-      padding: 16px 18px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 10;
-    }
-
-    .cinema-box:hover .video-overlay-controls,
-    .cinema-box:focus-within .video-overlay-controls,
-    .video-overlay-controls.visible {
-      opacity: 1;
-    }
-
-    .scrubber-wrap {
-      position: relative;
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: height 0.15s ease;
-    }
-
-    .scrubber-wrap:hover {
-      height: 9px;
-    }
-
-    .scrubber-buffer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.35);
-      border-radius: 4px;
-      width: 0%;
-      pointer-events: none;
-    }
-
-    .scrubber-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      background: var(--primary-gradient);
-      border-radius: 4px;
-      width: 0%;
-      pointer-events: none;
-    }
-
-    .scrubber-thumb {
-      position: absolute;
-      top: 50%;
-      right: -6px;
-      transform: translateY(-50%) scale(0);
-      width: 14px;
-      height: 14px;
-      background: #fff;
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(0,0,0,0.8);
-      transition: transform 0.15s ease;
-    }
-
-    .scrubber-wrap:hover .scrubber-thumb {
-      transform: translateY(-50%) scale(1);
-    }
-
-    .scrubber-tooltip {
-      position: absolute;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.95);
-      color: #fff;
-      padding: 3px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      pointer-events: none;
-      display: none;
-      white-space: nowrap;
-    }
-
-    .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .controls-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ctrl-btn {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      cursor: pointer;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: scale(1.05);
-    }
-
-    .ctrl-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .time-readout {
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
-      color: #e2e8f0;
-      font-weight: 500;
-      user-select: none;
-    }
-
-    .volume-slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .volume-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 70px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.25);
-      outline: none;
-      cursor: pointer;
-    }
-
-    .volume-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #3b82f6;
-      cursor: pointer;
-    }
-
-    .speed-select {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .speed-select option {
-      background: #1e293b;
-      color: #fff;
-    }
-
-    /* Video Details */
-    .video-meta-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .meta-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .meta-tags-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .tag-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .tag-badge.size {
-      background: rgba(59, 130, 246, 0.12);
-      color: #60a5fa;
-      border-color: rgba(59, 130, 246, 0.25);
-    }
-
-    .tag-badge.source {
-      background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.25);
-    }
-
-    .meta-desc {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--text-muted);
-      white-space: pre-wrap;
-    }
-
-    /* Keyboard Shortcuts helper */
-    .shortcuts-pill-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .kbd {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 0.7rem;
-      font-family: monospace;
-      color: #cbd5e1;
-    }
-
-    /* Tabs & Right Section */
-    .sidebar-section {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .tabs-header {
-      display: flex;
-      background: rgba(15, 23, 42, 0.6);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: inherit;
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card-hover);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* Upload Area */
-    .upload-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .dropzone {
-      border: 2px dashed rgba(59, 130, 246, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 32px 20px;
-      text-align: center;
-      background: rgba(15, 23, 42, 0.4);
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
-      box-shadow: 0 0 25px rgba(59, 130, 246, 0.2);
-    }
-
-    .dropzone-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dropzone-icon svg {
-      width: 28px;
-      height: 28px;
-    }
-
-    .dropzone-text h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .dropzone-text p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .max-size-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fbbf24;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .selected-file-card {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .file-details {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      overflow: hidden;
-    }
-
-    .file-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .file-texts {
-      overflow: hidden;
-    }
-
-    .file-texts .name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-texts .size {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .duration-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      margin-top: 4px;
-      transition: all 0.2s ease;
-    }
-
-    .duration-badge svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-    }
-
-    .duration-badge strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .duration-badge.ready {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
-
-    .file-clear-btn {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid rgba(244, 63, 94, 0.25);
-      color: #fb7185;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Form Fields */
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .form-input, .form-textarea, .form-select {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      color: #fff;
-      font-size: 0.875rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input:focus, .form-textarea:focus, .form-select:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 70px;
-    }
-
-    /* Error Banner */
-    .alert-error {
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .alert-error svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      fill: #f43f5e;
-    }
-
-    /* Upload Progress Box */
-    .upload-progress-card {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .progress-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary-gradient);
-      width: 0%;
-      transition: width 0.15s ease;
-    }
-
-    .progress-stats {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Playlist / Library */
-    /* Terabox UI */
-    .terabox-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .terabox-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .terabox-input-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .terabox-results {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 400px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .terabox-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .terabox-item-info {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .terabox-thumb {
-      width: 60px;
-      height: 40px;
-      border-radius: 4px;
-      object-fit: cover;
-      background: #1e293b;
-    }
-
-    .terabox-item-text {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .terabox-item-name {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #f1f5f9;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .terabox-item-meta {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-
-    .terabox-item-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .library-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .library-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .library-search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .library-search {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 9px 34px 9px 36px;
-      font-size: 0.85rem;
-      color: #fff;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .library-search:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-    }
-
-    .search-icon-pos {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--text-dim);
-      pointer-events: none;
-    }
-
-    .search-clear-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 1.15rem;
-      cursor: pointer;
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      line-height: 1;
-      padding: 0;
-    }
-
-    .search-clear-btn:hover {
-      color: #f1f5f9;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .library-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .filter-select-wrap {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-
-    .filter-icon {
-      position: absolute;
-      left: 10px;
-      width: 14px;
-      height: 14px;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-
-    .library-category-select {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px 8px 32px;
-      font-size: 0.82rem;
-      color: #f1f5f9;
-      cursor: pointer;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .library-category-select:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-    }
-
-    .btn-reset-filters {
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.3);
-      color: #fda4af;
-      padding: 7px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-      font-weight: 500;
-    }
-
-    .btn-reset-filters:hover {
-      background: rgba(244, 63, 94, 0.25);
-      color: #fff;
-    }
-
-    .category-chips-scroll {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 1px 6px 1px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-    }
-
-    .category-chips-scroll::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    .category-chips-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-    }
-
-    .cat-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      padding: 5px 11px;
-      border-radius: 9999px;
-      font-size: 0.74rem;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-      font-weight: 500;
-    }
-
-    .cat-chip:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .cat-chip.active {
-      background: var(--primary-gradient);
-      border-color: transparent;
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
-    }
-
-    .filter-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      padding: 4px 2px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
-      padding-bottom: 6px;
-    }
-
-    .filter-results-badge {
-      background: rgba(59, 130, 246, 0.16);
-      color: #60a5fa;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .playlist-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 480px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .video-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .video-item:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateX(2px);
-    }
-
-    .video-item.active {
-      border-color: #3b82f6;
-      background: rgba(59, 130, 246, 0.12);
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
-    }
-
-    .item-thumb-box {
-      width: 76px;
-      height: 48px;
-      background: #000;
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .item-thumb-box video, .item-thumb-box canvas {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .item-duration-tag {
-      position: absolute;
-      bottom: 2px;
-      right: 2px;
-      background: rgba(0, 0, 0, 0.75);
-      color: #fff;
-      font-size: 0.65rem;
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
-
-    .item-info {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .item-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 2px;
-    }
-
-    .item-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-icon-sm {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      padding: 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .btn-icon-sm:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-
-    .btn-icon-sm.delete:hover {
-      background: rgba(244, 63, 94, 0.15);
-      color: #fb7185;
-    }
-
-    .btn-icon-sm svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-window {
-      background: #111827;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 640px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-      overflow: hidden;
-      animation: modalFadeIn 0.2s ease;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-header h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1.5rem;
-      line-height: 1;
-    }
-
-    .modal-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-height: 75vh;
-      overflow-y: auto;
-    }
-
-    .code-preview-block {
-      background: #090d16;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      font-family: monospace;
-      font-size: 0.78rem;
-      color: #93c5fd;
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-
-    .modal-footer {
-      padding: 16px 22px;
-      border-top: 1px solid var(--border-color);
-      background: rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    /* Big Center Play Button */
     .big-play-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.9);
-      color: #ffffff;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+      background: rgba(59, 130, 246, 0.92);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 8;
-      transition: all 0.25s ease;
     }
+    .big-play-btn.hidden { opacity: 0; pointer-events: none; }
+    .big-play-btn svg { width: 28px; height: 28px; fill: currentColor; margin-left: 3px; }
 
-    .big-play-btn:hover {
-      transform: translate(-50%, -50%) scale(1.1);
-      background: #2563eb;
-      box-shadow: 0 0 40px rgba(59, 130, 246, 0.9);
-    }
-
-    .big-play-btn.hidden {
+    .video-overlay-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+      padding: 16px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+    .cinema-box:hover .video-overlay-controls,
+    .cinema-box:focus-within .video-overlay-controls,
+    .video-overlay-controls.visible { opacity: 1; }
+
+    .scrubber-wrap { position: relative; width: 100%; height: 6px; background: rgba(255, 255, 255, 0.22); border-radius: 4px; cursor: pointer; }
+    .scrubber-buffer { position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, 0.3); border-radius: 4px; width: 0%; pointer-events: none; }
+    .scrubber-progress { position: absolute; inset: 0 auto 0 0; background: var(--primary-grad); border-radius: 4px; width: 0%; pointer-events: none; }
+    .scrubber-tooltip {
+      position: absolute;
+      bottom: 12px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+      border-radius: 4px;
       pointer-events: none;
-      transform: translate(-50%, -50%) scale(0.8);
+      display: none;
     }
 
-    .big-play-btn svg {
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .controls-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
       width: 32px;
       height: 32px;
-      fill: currentColor;
-      margin-left: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .ctrl-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .time-readout { font-size: 0.76rem; font-variant-numeric: tabular-nums; color: #e2e8f0; white-space: nowrap; }
+    .volume-slider-wrap { display: flex; align-items: center; gap: 5px; }
+    .volume-range { width: 64px; height: 4px; accent-color: #60a5fa; cursor: pointer; }
+    .speed-select { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; padding: 3px 5px; font-size: 0.72rem; }
+    .speed-select option { background: #1e293b; color: #fff; }
+
+    .video-meta-card { display: flex; flex-direction: column; gap: 10px; }
+    .meta-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .meta-title { font-size: 1.18rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .meta-action-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .meta-sub-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .meta-sub-row strong { color: var(--text); }
+    .meta-desc { font-size: 0.86rem; line-height: 1.5; color: var(--muted); white-space: pre-wrap; }
+
+    /* Sidebar Tabs */
+    .sidebar-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .tabs-header {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 4px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 9px 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn.active { background: rgba(30, 41, 59, 0.95); color: #fff; }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    .dropzone {
+      border: 2px dashed rgba(59, 130, 246, 0.35);
+      border-radius: var(--r-md);
+      padding: 22px 16px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: rgba(59, 130, 246, 0.08); }
+    .dropzone h3 { font-size: 0.96rem; font-weight: 600; }
+    .dropzone p { font-size: 0.76rem; color: var(--muted); }
+    .size-limit-note { font-size: 0.72rem; color: #fbbf24; font-weight: 600; }
+
+    .selected-file-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .file-texts { min-width: 0; flex: 1; }
+    .file-texts .name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-texts .size { font-size: 0.73rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .duration-note { font-size: 0.72rem; color: #34d399; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 0.78rem; font-weight: 600; color: #cbd5e1; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--primary); }
+    .form-textarea { resize: vertical; min-height: 58px; }
+
+    .alert-error {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      font-size: 0.8rem;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    /* Test Triggers Bar */
-    .test-actions-bar {
+    .upload-progress-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .progress-header, .progress-stats { display: flex; justify-content: space-between; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+    .progress-stats { color: var(--muted); font-size: 0.72rem; }
+    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary-grad); width: 0%; transition: width 0.15s; }
+
+    .terabox-input-group { display: flex; gap: 8px; }
+    .terabox-results, .playlist-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
+
+    .terabox-item, .video-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      min-width: 0;
+    }
+    .video-item { cursor: pointer; }
+    .video-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .video-item.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); }
+
+    .item-thumb-box {
+      width: 78px;
+      height: 46px;
+      background: #0b1220;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .item-thumb-box img, .terabox-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .terabox-thumb { width: 52px; height: 36px; border-radius: 5px; flex-shrink: 0; }
+    .item-duration-tag {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      font-size: 0.62rem;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .item-info, .terabox-item-text { flex: 1; min-width: 0; }
+    .item-title, .terabox-item-name { font-size: 0.83rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sub, .terabox-item-meta { font-size: 0.71rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-icon-sm {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--dim);
+      padding: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+    .btn-icon-sm:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-icon-sm.confirming { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; padding: 3px 7px; font-weight: 600; }
+    .btn-icon-sm svg { width: 15px; height: 15px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-window { background: #111827; border: 1px solid var(--border); border-radius: var(--r-lg); width: 100%; max-width: 520px; overflow: hidden; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h2 { font-size: 1.02rem; font-weight: 700; }
+    .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.4rem; line-height: 1; }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 78vh; overflow-y: auto; }
+
+    .auth-provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .provider-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .provider-btn.facebook { background: rgba(24, 119, 242, 0.16); border-color: rgba(24, 119, 242, 0.35); color: #93c5fd; }
+
+    .auth-section-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .auth-section-title { font-size: 0.81rem; font-weight: 700; color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; }
+
+    .auth-feedback { display: none; padding: 9px 11px; border-radius: var(--r-sm); font-size: 0.79rem; line-height: 1.45; }
+    .auth-feedback.error { display: block; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; }
+    .auth-feedback.info { display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; }
+
+    /* Toast */
+    .toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: min(340px, calc(100vw - 32px)); }
+    .toast {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: #fff;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      font-size: 0.78rem;
     }
+    .toast.success { border-color: rgba(16, 185, 129, 0.5); }
+    .toast.error { border-color: rgba(244, 63, 94, 0.5); }
 
-    .test-actions-bar span {
-      color: var(--text-dim);
-    }
-
-    .btn-test {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-test:hover {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: #3b82f6;
-      color: #93c5fd;
-    }
-
-    .btn-test.danger:hover {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: #f43f5e;
-      color: #fda4af;
+    @media (max-width: 1024px) {
+      .app-main { grid-template-columns: 1fr; padding: 14px 16px 24px; }
+      .home-container { padding: 16px; }
+      .studio-top-bar { padding: 12px 16px 0; }
     }
 
     @media (max-width: 640px) {
-      .notice-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .notice-bar .btn {
-        width: 100%;
-      }
-      .meta-header-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .meta-header-row .btn {
-        width: 100%;
-      }
-      .controls-row {
-        gap: 6px;
-      }
-      .volume-slider-wrap {
-        display: none;
-      }
-    }
-
-    /* Toast Notification */
-    .toast-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .toast {
-      pointer-events: auto;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      padding: 12px 18px;
-      color: #fff;
-      font-size: 0.85rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: toastSlideIn 0.25s ease forwards;
-    }
-
-    .toast.success {
-      border-left: 4px solid #10b981;
-    }
-
-    .toast.error {
-      border-left: 4px solid #f43f5e;
-    }
-
-    @keyframes toastSlideIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      header { padding: 8px 12px; gap: 10px; }
+      .brand-title { font-size: 0.96rem; }
+      .top-nav { gap: 12px; }
+      .nav-link-btn { font-size: 0.8rem; }
+      #quickUploadBtn { display: none; }
+      .home-sort-select, .form-row-2, .auth-provider-grid { grid-template-columns: 1fr; width: 100%; }
+      .volume-slider-wrap { display: none; }
     }
   </style>
 
-  <!-- ========================================================
-       🔥 ফায়ারবেস কনফিগারেশন কোড (Firebase Configuration)
-       সরাসরি index.html ফাইলে স্ক্রিপ্ট ট্যাগের মাধ্যমে যুক্ত
-       ======================================================== -->
   <script>
-    const storedConfig = localStorage.getItem('streamvault_firebase_cfg');
-    if (storedConfig) {
-      try {
-        window.firebaseConfig = JSON.parse(storedConfig);
-      } catch (e) {
-        console.warn('Error reading stored Firebase config:', e);
-      }
-    }
-    if (!window.firebaseConfig) {
-      window.firebaseConfig = {
-        projectId: "melodic-foundry-tdpgw",
-        appId: "1:358446364250:web:74af105e5dd5c311078a63",
-        apiKey: "AIzaSyDlYJaPQRI8h4VSOEgMAo2cP4sVs_oSC14",
-        authDomain: "melodic-foundry-tdpgw.firebaseapp.com",
-        firestoreDatabaseId: "ai-studio-singlefilevideoh-78393c98-51c8-4217-a17b-f2366972d2f0",
-        storageBucket: "melodic-foundry-tdpgw.firebasestorage.app",
-        messagingSenderId: "358446364250",
-        oAuthClientId: "358446364250-7h68gmmocjmmseobe5segvq1vvouce1l.apps.googleusercontent.com"
-      };
-    }
+    window.firebaseConfig = {
+      projectId: "melodic-foundry-tdpgw",
+      appId: "1:358446364250:web:74af105e5dd5c311078a63",
+      apiKey: "AIzaSyDlYJaPQRI8h4VSOEgMAo2cP4sVs_oSC14",
+      authDomain: "melodic-foundry-tdpgw.firebaseapp.com",
+      firestoreDatabaseId: "ai-studio-singlefilevideoh-78393c98-51c8-4217-a17b-f2366972d2f0",
+      storageBucket: "melodic-foundry-tdpgw.firebasestorage.app",
+      messagingSenderId: "358446364250"
+    };
   </script>
 </head>
 <body>
 
   <!-- Header -->
   <header>
-    <div class="brand-wrap">
-      <div class="logo-badge" title="StreamVault">
+    <a class="brand-wrap" id="brandHomeLink" href="#home">
+      <div class="logo-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
-      <div class="brand-text">
-        <h1>StreamVault <span>ভিডিও হাব</span></h1>
-        <p>সিঙ্গেল-পেজ ভিডিও আপলোডার ও প্লেয়ার (সর্বোচ্চ ১ জিবি)</p>
-      </div>
-    </div>
+      <span class="brand-title">Stream<span>Vault</span></span>
+    </a>
+
+    <nav class="top-nav" aria-label="প্রধান নেভিগেশন">
+      <button type="button" class="nav-link-btn active" id="navHomeBtn">হোম</button>
+      <button type="button" class="nav-link-btn" id="navWatchBtn">প্লেয়ার</button>
+      <button type="button" class="nav-link-btn" id="navUploadBtn">আপলোড</button>
+      <button type="button" class="nav-link-btn" id="navTeraboxBtn">Terabox</button>
+    </nav>
 
     <div class="header-actions">
-      <!-- Firebase Auth Status -->
-      <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
-        <button class="btn btn-primary btn-sm" id="loginBtn" style="padding: 8px 14px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/></svg>
-          লগইন
-        </button>
-        <div id="userInfo" style="display: none; align-items: center; gap: 8px;">
-          <img id="userPhoto" src="" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);">
-          <span id="userName" style="font-size: 0.82rem; color: #f1f5f9; font-weight: 500; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-          <button class="btn btn-secondary btn-sm" id="logoutBtn" title="লগআউট করুন" style="padding: 6px; min-width: auto;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-          </button>
+      <button class="btn btn-secondary btn-sm" id="loginBtn" type="button">লগইন</button>
+      <div id="userInfo" class="auth-user-pill">
+        <div class="user-avatar-wrap">
+          <img id="userPhoto" alt="" style="display:none;">
+          <span id="userAvatarFallback">U</span>
         </div>
+        <div class="user-meta-mini">
+          <span id="userName" class="user-name-text"></span>
+          <span id="userProviderBadge" class="user-provider-text"></span>
+        </div>
+        <button class="btn-icon-sm" id="logoutBtn" type="button" title="লগআউট" aria-label="লগআউট">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
       </div>
 
-      <div class="status-chip" id="firebaseStatusPill" title="ফায়ারবেস কানেকশন স্ট্যাটাস">
-        <span class="status-dot" id="statusDot"></span>
-        <span id="firebaseStatusText">সংযুক্ত হচ্ছে...</span>
-      </div>
-      
-      <button class="btn btn-secondary btn-sm" id="openFirebaseModalBtn" title="ফায়ারবেস কনফিগারেশন দেখুন">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        কনফিগ
-      </button>
-      <button class="btn btn-primary btn-sm" id="quickUploadBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-        ভিডিও আপলোড
-      </button>
+      <button class="btn btn-primary btn-sm" id="quickUploadBtn" type="button">ভিডিও আপলোড</button>
     </div>
   </header>
 
-  <!-- Main View -->
-  <main class="app-main">
-
-    <!-- Feature Notice Banner -->
-    <div class="notice-bar">
-      <div class="notice-bar-content">
-        <span class="notice-badge">১ জিবি সাপোর্ট</span>
-        <span class="notice-badge" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">রিলোড প্রোটেকশন</span>
-        <p><strong>স্থায়ী স্টোরেজ ও ১ জিবি আপলোড:</strong> ভিডিও আপলোড করলে তা স্থায়ীভাবে সংরক্ষিত থাকবে (পেজ রিফ্রেশ বা রিলোড করলেও মুছে যাবে না)। ফায়ারবেস কনফিগারেশন সরাসরি এই ফাইলেই যুক্ত।</p>
-      </div>
-      <button class="btn btn-secondary btn-sm" id="loadDemoVideoBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        ডেমো ভিডিও লোড করুন
-      </button>
-    </div>
-
-    <!-- Left Column: Cinema Video Player -->
-    <section class="player-section">
-      <!-- Cinema Box -->
-      <div class="cinema-box" id="cinemaContainer" tabindex="0" aria-label="ভিডিও প্লেয়ার স্ক্রিন">
-        <video id="mainVideo" playsinline preload="metadata">
-          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-          আপনার ব্রাউজার ভিডিও প্লে করতে সমর্থন করে না।
-        </video>
-
-        <!-- Center Big Play Button -->
-        <button class="big-play-btn" id="bigPlayBtn" aria-label="ভিডিও চালু করতে ক্লিক করুন">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-
-        <!-- Custom Video Controls Overlay -->
-        <div class="video-overlay-controls" id="customControls">
-          <!-- Scrubber Timeline -->
-          <div class="scrubber-wrap" id="scrubberWrap" title="টাইমলাইন স্ক্রল করুন">
-            <div class="scrubber-buffer" id="scrubberBuffer"></div>
-            <div class="scrubber-progress" id="scrubberProgress">
-              <span class="scrubber-thumb"></span>
-            </div>
-            <div class="scrubber-tooltip" id="scrubberTooltip">00:00</div>
-          </div>
-
-          <!-- Bottom Control Bar -->
-          <div class="controls-row">
-            <!-- Left Controls: Play, Skip, Time -->
-            <div class="controls-group">
-              <button class="ctrl-btn" id="playPauseBtn" aria-label="প্লে অথবা পজ করুন">
-                <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <svg id="pauseIcon" style="display:none" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-              </button>
-
-              <button class="ctrl-btn" id="skipBackBtn" title="১০ সেকেন্ড পেছনে (Arrow Left)">
-                <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.2 3.16-1.98 5.12-1.98 3.89 0 7.07 2.78 7.77 6.44l2.45-.49C21.78 11.83 17.65 8 12.5 8z"/></svg>
-              </button>
-
-              <button class="ctrl-btn" id="skipFwdBtn" title="১০ সেকেন্ড সামনে (Arrow Right)">
-                <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.2-3.16-1.98-5.12-1.98-3.89 0-7.07 2.78-7.77 6.44l-2.45-.49C2.22 11.83 6.35 8 11.5 8z"/></svg>
-              </button>
-
-              <div class="time-readout" id="timeDisplay">00:00 / 00:00</div>
-            </div>
-
-            <!-- Right Controls: Volume, Speed, PiP, Fullscreen -->
-            <div class="controls-group">
-              <div class="volume-slider-wrap">
-                <button class="ctrl-btn" id="muteToggleBtn" aria-label="মিউট করুন (M)">
-                  <svg id="volHighIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                  <svg id="volMuteIcon" style="display:none" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-                </button>
-                <input type="range" class="volume-range" id="volumeRange" min="0" max="1" step="0.05" value="1" title="সাউন্ড ভলিউম">
-              </div>
-
-              <select class="speed-select" id="playbackSpeedSelect" title="প্লেব্যাক স্পিড">
-                <option value="0.5">0.5x</option>
-                <option value="0.75">0.75x</option>
-                <option value="1" selected>1.0x</option>
-                <option value="1.25">1.25x</option>
-                <option value="1.5">1.5x</option>
-                <option value="2">2.0x</option>
-              </select>
-
-              <button class="ctrl-btn" id="pipBtn" title="পিকচার-ইন-পিকচার (PiP)">
-                <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
-              </button>
-
-              <button class="ctrl-btn" id="fullscreenBtn" title="ফুলস্ক্রিন (F)">
-                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Video Meta Details Card -->
-      <div class="card video-meta-card">
-        <div class="meta-header-row">
-          <div>
-            <h2 class="meta-title" id="currentVideoTitle">Big Buck Bunny (অফিসিয়াল ডেমো ভিডিও)</h2>
-            <div class="meta-tags-row">
-              <span class="tag-badge source" id="currentSourceBadge">ফায়ারবেস ক্লাউড স্টোরেজ / সিডিএন</span>
-              <span class="tag-badge size" id="currentSizeBadge">ফাইলের আকার: ১৫৮.৪ এমবি (১ জিবি সীমার মধ্যে)</span>
-              <span class="tag-badge" id="currentFormatBadge">ফর্ম্যাট: MP4 / 1080p</span>
-            </div>
-          </div>
-          <a class="btn btn-secondary btn-sm" id="downloadCurrentBtn" href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" download="video.mp4" target="_blank">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            ডাউনলোড
-          </a>
-        </div>
-
-        <p class="meta-desc" id="currentVideoDesc">ওপেন সোর্স অ্যানিমেশন টেস্ট ভিডিও। আপনার নিজস্ব ভিডিও ফাইল (সর্বোচ্চ ১ জিবি) আপলোড করতে ডানপাশের "ভিডিও আপলোড" ট্যাব ব্যবহার করুন।</p>
-
-        <!-- Keyboard Controls Help -->
-        <div class="shortcuts-pill-wrap">
-          <span>কীবোর্ড শর্টকাট:</span>
-          <span><span class="kbd">Space</span> প্লে/পজ</span>
-          <span><span class="kbd">←</span> <span class="kbd">→</span> ১০ সেকেন্ড রিওয়াইন্ড/ফরওয়ার্ড</span>
-          <span><span class="kbd">↑</span> <span class="kbd">↓</span> সাউন্ড ভলিউম</span>
-          <span><span class="kbd">F</span> ফুলস্ক্রিন</span>
-          <span><span class="kbd">M</span> মিউট</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right Column: Upload & Playlist Tabs -->
-    <section class="sidebar-section">
-      <div class="tabs-header">
-        <button class="tab-btn active" id="tabUploadBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-          ভিডিও আপলোড
-        </button>
-        <button class="tab-btn" id="tabTeraboxBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Terabox ইমপোর্ট
-        </button>
-        <button class="tab-btn" id="tabLibraryBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          ভিডিও লাইব্রেরি (<span id="libraryCount">1</span>)
-        </button>
-      </div>
-
-      <!-- Video Upload Tab Content -->
-      <div class="card upload-pane" id="uploadTabContent">
-        <!-- Drag & Drop Zone -->
-        <div class="dropzone" id="dropzoneArea" role="button" tabindex="0" aria-label="ভিডিও ফাইল ড্রপ করুন বা ব্রাউজ করুন">
-          <div class="dropzone-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-          </div>
-          <div class="dropzone-text">
-            <h3>ভিডিও ফাইল এখানে টেনে আনুন (Drag & Drop)</h3>
-            <p>অথবা ফাইল ব্রাউজ করতে ক্লিক করুন</p>
-          </div>
-          <span class="max-size-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            সর্বোচ্চ অনুমোদিত সাইজ: ১ জিবি (1 GB / 1024 MB)
-          </span>
-          <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska,video/*" style="display: none;">
-        </div>
-
-        <!-- Quick Test Triggers Bar -->
-        <div class="test-actions-bar">
-          <span>১ জিবি যাচাই টেস্ট:</span>
-          <button type="button" class="btn-test danger" id="test1p2GbBtn" title="১.২ জিবি ফাইল দিয়ে সাইজ লিমিটেশন টেস্ট করুন">
-            ⚠ ১.২ জিবি এরর টেস্ট
-          </button>
-          <button type="button" class="btn-test" id="test450MbBtn" title="৪৫০ এমবি ফাইল দিয়ে ভ্যালিড টেস্ট আপলোড করুন">
-            ✓ ৪৫০ এমবি ফাইল টেস্ট
-          </button>
-        </div>
-
-        <!-- Size Exceeded Warning Alert -->
-        <div class="alert-error" id="sizeErrorBanner" style="display: none;">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-          <div>
-            <strong>ফাইলের আকার ১ জিবি ছাড়িয়ে গেছে!</strong>
-            <p id="sizeErrorDetails" style="font-size: 0.78rem; margin-top: 2px;">নির্বাচিত ফাইলটি অনুমোদিত ১ জিবি সীমার চেয়ে বড়। অনুগ্রহ করে ১ জিবির কম সাইজের ভিডিও নির্বাচন করুন।</p>
+  <!-- Primary Home Feed -->
+  <section class="app-view active" id="homeView" aria-label="হোম ফিড">
+    <div class="home-container">
+      <div class="home-toolbar">
+        <div class="home-toolbar-top">
+          <h1>কমিউনিটি ভিডিও হোম</h1>
+          <div class="home-count-stat">
+            মোট <strong id="homeTotalCount">0</strong> টি ভিডিও · <span id="homeFirebaseSyncLabel">সংযুক্ত হচ্ছে...</span>
           </div>
         </div>
 
-        <!-- Selected File Pill with Duration Display -->
-        <div class="selected-file-card" id="selectedFileCard" style="display: none;">
-          <div class="file-details">
-            <div class="file-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
-            </div>
-            <div class="file-texts">
-              <div class="name" id="selectedFileName">video.mp4</div>
-              <div class="size" id="selectedFileSize">0 MB (সর্বোচ্চ ১ জিবি)</div>
-              <div class="duration-badge" id="selectedFileDuration">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span>সময়কাল: <strong id="durationValue">হিসেব করা হচ্ছে...</strong></span>
-              </div>
-            </div>
+        <div class="home-search-row">
+          <div class="home-search-box">
+            <svg class="home-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" class="home-search-input" id="homeSearchInput" placeholder="ভিডিওর শিরোনাম, ক্যাটাগরি বা আপলোডারের নাম দিয়ে খুঁজুন..." aria-label="ভিডিও অনুসন্ধান করুন">
+            <button type="button" class="home-search-clear" id="homeSearchClear" aria-label="অনুসন্ধান মুছুন">&times;</button>
           </div>
-          <button class="file-clear-btn" id="clearSelectedFileBtn" title="বাতিল করুন">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
 
-        <!-- Form Details -->
-        <div class="form-group">
-          <label class="form-label" for="videoTitleInput">ভিডিওর শিরোনাম (Title)</label>
-          <input type="text" class="form-input" id="videoTitleInput" placeholder="উদাহরণ: আমার নতুন প্রোজেক্ট প্রেজেন্টেশন..." required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="videoCategorySelect">ক্যাটাগরি বা ভিডিও জনরা (Genre)</label>
-          <select class="form-select" id="videoCategorySelect">
-            <option value="টিউটোরিয়াল ও এডুকেশন">🎓 টিউটোরিয়াল ও এডুকেশন (Tutorials & Education)</option>
-            <option value="প্রোগ্রামিং ও ওয়েব ডেভেলপমেন্ট">💻 প্রোগ্রামিং ও সফটওয়্যার ইঞ্জিনিয়ারিং (Dev & Code)</option>
-            <option value="প্রযুক্তি, গ্যাজেট ও রিভিউ">📱 প্রযুক্তি, গ্যাজেট ও রিভিউ (Tech & Gadgets)</option>
-            <option value="চলচ্চিত্র ও শর্ট ফিল্ম">🎬 চলচ্চিত্র ও শর্ট ফিল্ম (Cinema & Short Films)</option>
-            <option value="ডকুমেন্টারি ও অনুসন্ধান">🔍 ডকুমেন্টারি ও অনুসন্ধান (Documentaries)</option>
-            <option value="মিউজিক ভিডিও ও কনসার্ট">🎵 মিউজিক ভিডিও ও লাইভ কনসার্ট (Music & Concerts)</option>
-            <option value="পডকাস্ট ও টকশো">🎙️ পডকাস্ট, ইন্টারভিউ ও টকশো (Podcasts & Talks)</option>
-            <option value="অ্যানিমেশন ও মোশন গ্রাফিক্স">✨ অ্যানিমেশন ও মোশন গ্রাফিক্স (Animation & CGI)</option>
-            <option value="গেমিং ও ইস্পোর্টস">🎮 গেমিং, গেমপ্লে ও ইস্পোর্টস (Gaming & Esports)</option>
-            <option value="ভ্রমণ, অ্যাডভেঞ্চার ও ভ্লগ">✈️ ভ্রমণ, অ্যাডভেঞ্চার ও ভ্লগ (Travel & Vlogs)</option>
-            <option value="খেলাধুলা ও ফিটনেস">⚽ খেলাধুলা ও ফিটনেস (Sports & Fitness)</option>
-            <option value="বিজ্ঞান, মহাকাশ ও গবেষণা">🚀 বিজ্ঞান, মহাকাশ ও উদ্ভাবন (Science & Space)</option>
-            <option value="রান্না ও ফুড রেসিপি">🍳 রান্না ও ফুড রেসিপি (Cooking & Food)</option>
-            <option value="সংবাদ ও কারেন্ট অ্যাফেয়ার্স">📰 সংবাদ ও কারেন্ট অ্যাফেয়ার্স (News & Current Affairs)</option>
-            <option value="ড্রোন ফুটেজ ও প্রকৃতি">🌿 ড্রোন ফুটেজ, প্রকৃতি ও ওয়াইল্ডলাইফ (Nature & Drone)</option>
-            <option value="অন্যান্য ক্রিয়েটিভ ভিডিও">🎨 অন্যান্য ক্রিয়েটিভ আর্ট ও ভিডিও (Other Creative)</option>
+          <select class="home-sort-select" id="homeSortSelect" aria-label="সাজানোর ক্রম">
+            <option value="newest" selected>সর্বশেষ আপলোড আগে</option>
+            <option value="oldest">পুরোনো থেকে নতুন</option>
+            <option value="largest">বড় ফাইল আগে</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="videoDescInput">সংক্ষিপ্ত বিবরণ (Description)</label>
-          <textarea class="form-textarea" id="videoDescInput" placeholder="এই ভিডিও সম্পর্কে কিছু লিখুন..."></textarea>
-        </div>
-
-        <!-- Progress Box -->
-        <div class="upload-progress-card" id="uploadProgressBox" style="display: none;">
-          <div class="progress-header">
-            <span id="uploadStatusLabel">ফায়ারবেসে আপলোড হচ্ছে...</span>
-            <strong id="uploadPercentLabel">0%</strong>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="uploadProgressFill"></div>
-          </div>
-          <div class="progress-stats">
-            <span id="uploadTransferredStats">0 MB / 0 MB</span>
-            <span id="uploadSpeedStats">হিসেব করা হচ্ছে...</span>
-          </div>
-        </div>
-
-        <!-- Upload Action Button -->
-        <button class="btn btn-primary" id="startUploadBtn" style="width: 100%;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-          <span id="startUploadBtnText">ভিডিও সেভ ও আপলোড করুন</span>
-        </button>
-        <p id="storageModeHint" style="font-size: 0.75rem; color: #38bdf8; text-align: center; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-          <span>🔒</span> <span>রিলোড-প্রোটেকশন সক্রিয়: পেজ রিফ্রেশ করলেও সমস্ত ভিডিও অক্ষুণ্ণ থাকবে।</span>
-        </p>
+        <div class="home-category-bar" id="homeCategoryBar" aria-label="ক্যাটাগরি ফিল্টার"></div>
       </div>
 
-      <!-- Terabox Import Tab Content -->
-      <div class="card terabox-pane" id="teraboxTabContent" style="display: none;">
-        <div class="terabox-controls">
+      <div class="home-grid" id="homeSkeletonGrid" aria-hidden="true">
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:76%"></div><div class="skeleton-line" style="width:48%"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:82%"></div><div class="skeleton-line" style="width:44%"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:55%"></div></div></div>
+      </div>
+
+      <div class="home-grid" id="homeVideoGrid" style="display:none;"></div>
+
+      <div class="home-empty-state" id="homeEmptyState">
+        <h3>কোনো ভিডিও পাওয়া যায়নি</h3>
+        <p>আপনার অনুসন্ধানের সাথে মিলছে এমন কোনো ভিডিও নেই। ফিল্টার রিসেট করুন অথবা নতুন ভিডিও আপলোড করুন।</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="homeResetFilterBtn">সব ভিডিও দেখুন</button>
+          <button type="button" class="btn btn-primary btn-sm" id="homeEmptyUploadBtn">ভিডিও আপলোড</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Watch & Upload Studio View -->
+  <div class="app-view" id="studioView">
+    <div class="studio-top-bar">
+      <button type="button" class="btn btn-secondary btn-sm" id="backToHomeBtn">
+        &larr; হোম পেজে ফিরুন
+      </button>
+      <span id="studioBreadcrumbText" style="font-size:0.8rem; color:var(--muted);">হোম / ভিডিও প্লেয়ার</span>
+    </div>
+
+    <main class="app-main">
+      <!-- Left: Cinema Player & Info -->
+      <section class="player-section">
+        <div class="cinema-box" id="cinemaContainer" tabindex="0">
+          <video id="mainVideo" playsinline preload="metadata">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          </video>
+
+          <button class="big-play-btn" id="bigPlayBtn" type="button" aria-label="ভিডিও চালু করুন">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+
+          <div class="video-overlay-controls visible" id="customControls">
+            <div class="scrubber-wrap" id="scrubberWrap">
+              <div class="scrubber-buffer" id="scrubberBuffer"></div>
+              <div class="scrubber-progress" id="scrubberProgress"></div>
+              <div class="scrubber-tooltip" id="scrubberTooltip">00:00</div>
+            </div>
+
+            <div class="controls-row">
+              <div class="controls-group">
+                <button class="ctrl-btn" id="playPauseBtn" type="button" aria-label="প্লে/পজ">
+                  <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="pauseIcon" style="display:none" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button class="ctrl-btn" id="skipBackBtn" type="button" title="১০ সেকেন্ড পেছনে" aria-label="১০ সেকেন্ড পেছনে">
+                  <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.2 3.16-1.98 5.12-1.98 3.89 0 7.07 2.78 7.77 6.44l2.45-.49C21.78 11.83 17.65 8 12.5 8z"/></svg>
+                </button>
+                <button class="ctrl-btn" id="skipFwdBtn" type="button" title="১০ সেকেন্ড সামনে" aria-label="১০ সেকেন্ড সামনে">
+                  <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.2-3.16-1.98-5.12-1.98-3.89 0-7.07 2.78-7.77 6.44l-2.45-.49C2.22 11.83 6.35 8 11.5 8z"/></svg>
+                </button>
+                <div class="time-readout" id="timeDisplay">00:00 / 00:00</div>
+              </div>
+
+              <div class="controls-group">
+                <div class="volume-slider-wrap">
+                  <button class="ctrl-btn" id="muteToggleBtn" type="button" aria-label="মিউট">
+                    <svg id="volHighIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <svg id="volMuteIcon" style="display:none" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                  </button>
+                  <input type="range" class="volume-range" id="volumeRange" min="0" max="1" step="0.05" value="1" aria-label="ভলিউম">
+                </div>
+                <select class="speed-select" id="playbackSpeedSelect" aria-label="গতি">
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2.0x</option>
+                </select>
+                <button class="ctrl-btn" id="pipBtn" type="button" aria-label="PiP">
+                  <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
+                </button>
+                <button class="ctrl-btn" id="fullscreenBtn" type="button" aria-label="ফুলস্ক্রিন">
+                  <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card video-meta-card">
+          <div class="meta-header-row">
+            <h2 class="meta-title" id="currentVideoTitle">Big Buck Bunny</h2>
+            <div class="meta-action-btns">
+              <button class="btn btn-secondary btn-sm" id="copyShareLinkBtn" type="button">শেয়ার লিংক</button>
+              <a class="btn btn-secondary btn-sm" id="downloadCurrentBtn" href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" download target="_blank" rel="noopener">ডাউনলোড</a>
+            </div>
+          </div>
+
+          <div class="meta-sub-row">
+            <span id="currentVisibilityTag">পাবলিক</span>
+            <span>&middot;</span>
+            <span>আপলোডার: <strong id="currentUploaderName">অফিসিয়াল ডেমো</strong></span>
+            <span>&middot;</span>
+            <strong id="currentSizeBadge">158.40 MB</strong>
+            <span>&middot;</span>
+            <strong id="currentFormatBadge">অন্যান্য</strong>
+            <span>&middot;</span>
+            <span id="currentSourceBadge">সিডিএন</span>
+          </div>
+
+          <p class="meta-desc" id="currentVideoDesc"></p>
+        </div>
+      </section>
+
+      <!-- Right: Studio Sidebar -->
+      <section class="sidebar-section">
+        <div class="tabs-header" role="tablist">
+          <button class="tab-btn active" id="tabUploadBtn" type="button" role="tab" aria-selected="true">আপলোড</button>
+          <button class="tab-btn" id="tabTeraboxBtn" type="button" role="tab" aria-selected="false">Terabox</button>
+          <button class="tab-btn" id="tabLibraryBtn" type="button" role="tab" aria-selected="false">লাইব্রেরি (<span id="libraryCount">1</span>)</button>
+        </div>
+
+        <!-- Upload Tab -->
+        <div class="card tab-pane active" id="uploadTabContent">
+          <div class="dropzone" id="dropzoneArea" role="button" tabindex="0">
+            <h3>ভিডিও ফাইল এখানে টেনে আনুন বা ক্লিক করুন</h3>
+            <p>MP4, WebM, MOV, MKV সমর্থিত</p>
+            <span class="size-limit-note">সর্বোচ্চ ১ জিবি (1024 MB)</span>
+            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska,video/*" style="display:none;">
+          </div>
+
+          <div class="alert-error" id="sizeErrorBanner">
+            <strong>ফাইলের আকার ১ জিবি ছাড়িয়ে গেছে!</strong>
+            <span id="sizeErrorDetails"></span>
+          </div>
+
+          <div class="selected-file-card" id="selectedFileCard">
+            <div class="file-texts">
+              <div class="name" id="selectedFileName">video.mp4</div>
+              <div class="size" id="selectedFileSize">0 MB</div>
+              <div class="duration-note">সময়কাল: <span id="durationValue">হিসেব হচ্ছে...</span></div>
+            </div>
+            <button class="btn-icon-sm" id="clearSelectedFileBtn" type="button" aria-label="বাতিল">&times;</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="videoTitleInput">ভিডিওর শিরোনাম</label>
+            <input type="text" class="form-input" id="videoTitleInput" maxlength="200" placeholder="ভিডিওর শিরোনাম লিখুন...">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="videoCategorySelect">ক্যাটাগরি</label>
+              <select class="form-select" id="videoCategorySelect"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="videoVisibilitySelect">দৃশ্যমানতা</label>
+              <select class="form-select" id="videoVisibilitySelect">
+                <option value="public" selected>সবার জন্য (পাবলিক)</option>
+                <option value="private">শুধু আমার জন্য (প্রাইভেট)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="videoDescInput">বিবরণ</label>
+            <textarea class="form-textarea" id="videoDescInput" maxlength="2000" placeholder="ভিডিও সম্পর্কে সংক্ষিপ্ত তথ্য..."></textarea>
+          </div>
+
+          <div class="upload-progress-card" id="uploadProgressBox">
+            <div class="progress-header">
+              <span id="uploadStatusLabel">আপলোড হচ্ছে...</span>
+              <strong id="uploadPercentLabel">0%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="uploadProgressFill"></div></div>
+            <div class="progress-stats">
+              <span id="uploadTransferredStats">0 MB</span>
+              <span id="uploadSpeedStats"></span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="startUploadBtn" type="button" style="width:100%;">পাবলিশ ও আপলোড করুন</button>
+        </div>
+
+        <!-- Terabox Tab -->
+        <div class="card tab-pane" id="teraboxTabContent">
           <div class="form-group">
             <label class="form-label" for="teraboxUrlInput">Terabox শেয়ার লিংক</label>
             <div class="terabox-input-group">
-              <input type="text" class="form-input" id="teraboxUrlInput" placeholder="https://terabox.com/s/..." style="flex: 1;">
-              <button class="btn btn-primary" id="teraboxFetchBtn" style="padding: 10px 16px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                খুঁজুন
-              </button>
+              <input type="text" class="form-input" id="teraboxUrlInput" placeholder="https://terabox.com/s/..." style="flex:1;">
+              <button class="btn btn-primary btn-sm" id="teraboxFetchBtn" type="button">খুঁজুন</button>
             </div>
           </div>
-        </div>
-
-        <div class="terabox-results" id="teraboxResults">
-          <div style="text-align: center; padding: 32px 16px; color: var(--text-dim); font-size: 0.85rem;">
-            লিংক পেস্ট করে "খুঁজুন" বাটনে ক্লিক করুন।
-          </div>
-        </div>
-      </div>
-
-      <!-- Video Library Tab Content -->
-      <div class="card library-pane" id="libraryTabContent" style="display: none;">
-        <div class="library-controls">
-          <!-- Search input with clear button -->
-          <div class="library-search-wrap">
-            <svg class="search-icon-pos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" class="library-search" id="librarySearchInput" placeholder="শিরোনাম বা বিষয়বস্তু খুঁজুন...">
-            <button type="button" class="search-clear-btn" id="librarySearchClear" style="display: none;" title="অনুসন্ধান মুছুন">&times;</button>
-          </div>
-
-          <!-- Category Genre Dropdown Filter -->
-          <div class="library-filter-row">
-            <div class="filter-select-wrap">
-              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-              <select class="library-category-select" id="libraryCategoryFilter" title="ক্যাটাগরি বা জনরা নির্বাচন করে ফিল্টার করুন">
-                <option value="">সকল ক্যাটাগরি ও জনরা (All Genres)</option>
-                <option value="টিউটোরিয়াল ও এডুকেশন">🎓 টিউটোরিয়াল ও এডুকেশন</option>
-                <option value="প্রোগ্রামিং ও ওয়েব ডেভেলপমেন্ট">💻 প্রোগ্রামিং ও সফটওয়্যার ইঞ্জিনিয়ারিং</option>
-                <option value="প্রযুক্তি, গ্যাজেট ও রিভিউ">📱 প্রযুক্তি, গ্যাজেট ও রিভিউ</option>
-                <option value="চলচ্চিত্র ও শর্ট ফিল্ম">🎬 চলচ্চিত্র ও শর্ট ফিল্ম</option>
-                <option value="ডকুমেন্টারি ও অনুসন্ধান">🔍 ডকুমেন্টারি ও অনুসন্ধান</option>
-                <option value="মিউজিক ভিডিও ও কনসার্ট">🎵 মিউজিক ভিডিও ও কনসার্ট</option>
-                <option value="পডকাস্ট ও টকশো">🎙️ পডকাস্ট, ইন্টারভিউ ও টকশো</option>
-                <option value="অ্যানিমেশন ও মোশন গ্রাফিক্স">✨ অ্যানিমেশন ও মোশন গ্রাফিক্স</option>
-                <option value="গেমিং ও ইস্পোর্টস">🎮 গেমিং, গেমপ্লে ও ইস্পোর্টস</option>
-                <option value="ভ্রমণ, অ্যাডভেঞ্চার ও ভ্লগ">✈️ ভ্রমণ, অ্যাডভেঞ্চার ও ভ্লগ</option>
-                <option value="খেলাধুলা ও ফিটনেস">⚽ খেলাধুলা ও ফিটনেস</option>
-                <option value="বিজ্ঞান, মহাকাশ ও গবেষণা">🚀 বিজ্ঞান, মহাকাশ ও উদ্ভাবন</option>
-                <option value="রান্না ও ফুড রেসিপি">🍳 রান্না ও ফুড রেসিপি</option>
-                <option value="সংবাদ ও কারেন্ট অ্যাফেয়ার্স">📰 সংবাদ ও কারেন্ট অ্যাফেয়ার্স</option>
-                <option value="ড্রোন ফুটেজ ও প্রকৃতি">🌿 ড্রোন ফুটেজ, প্রকৃতি ও ওয়াইল্ডলাইফ</option>
-                <option value="অন্যান্য ক্রিয়েটিভ ভিডিও">🎨 অন্যান্য ক্রিয়েটিভ আর্ট ও ভিডিও</option>
-              </select>
-            </div>
-            <button type="button" class="btn-reset-filters" id="resetCategoryFilterBtn" title="ফিল্টার রিসেট করুন" style="display: none;">
-              ✕ রিসেট
-            </button>
-          </div>
-
-          <!-- Quick Category Chips / Pills for 1-click genre filtering -->
-          <div class="category-chips-scroll" id="categoryChipsContainer">
-            <button type="button" class="cat-chip active" data-category="">সব ক্যাটাগরি</button>
-            <button type="button" class="cat-chip" data-category="টিউটোরিয়াল ও এডুকেশন">টিউটোরিয়াল</button>
-            <button type="button" class="cat-chip" data-category="প্রোগ্রামিং ও ওয়েব ডেভেলপমেন্ট">প্রোগ্রামিং</button>
-            <button type="button" class="cat-chip" data-category="প্রযুক্তি, গ্যাজেট ও রিভিউ">টেকনোলজি</button>
-            <button type="button" class="cat-chip" data-category="চলচ্চিত্র ও শর্ট ফিল্ম">চলচ্চিত্র</button>
-            <button type="button" class="cat-chip" data-category="ডকুমেন্টারি ও অনুসন্ধান">ডকুমেন্টারি</button>
-            <button type="button" class="cat-chip" data-category="মিউজিক ভিডিও ও কনসার্ট">মিউজিক</button>
-            <button type="button" class="cat-chip" data-category="পডকাস্ট ও টকশো">পডকাস্ট</button>
-            <button type="button" class="cat-chip" data-category="অ্যানিমেশন ও মোশন গ্রাফিক্স">অ্যানিমেশন</button>
-            <button type="button" class="cat-chip" data-category="গেমিং ও ইস্পোর্টস">গেমিং</button>
-            <button type="button" class="cat-chip" data-category="ভ্রমণ, অ্যাডভেঞ্চার ও ভ্লগ">ভ্রমণ ও ভ্লগ</button>
-            <button type="button" class="cat-chip" data-category="খেলাধুলা ও ফিটনেস">খেলাধুলা</button>
-            <button type="button" class="cat-chip" data-category="বিজ্ঞান, মহাকাশ ও গবেষণা">বিজ্ঞান ও মহাকাশ</button>
-            <button type="button" class="cat-chip" data-category="রান্না ও ফুড রেসিপি">রান্না ও ফুড</button>
-            <button type="button" class="cat-chip" data-category="সংবাদ ও কারেন্ট অ্যাফেয়ার্স">সংবাদ</button>
-            <button type="button" class="cat-chip" data-category="ড্রোন ফুটেজ ও প্রকৃতি">প্রকৃতি ও ড্রোন</button>
-            <button type="button" class="cat-chip" data-category="অন্যান্য ক্রিয়েটিভ ভিডিও">অন্যান্য</button>
-          </div>
-
-          <!-- Active filter status bar -->
-          <div class="filter-status-bar" id="filterStatusBar" style="display: none;">
-            <span id="filterStatusText">ক্যাটাগরি ফিল্টার সক্রিয়</span>
-            <span class="filter-results-badge" id="filterResultsCount">0 টি ভিডিও</span>
+          <div class="terabox-results" id="teraboxResults">
+            <div style="text-align:center; padding:20px; color:var(--dim); font-size:0.82rem;">Terabox লিংক দিয়ে "খুঁজুন" চাপুন।</div>
           </div>
         </div>
 
-        <div class="playlist-list" id="playlistContainer">
-          <!-- Dynamically populated video items -->
+        <!-- Library Tab -->
+        <div class="card tab-pane" id="libraryTabContent">
+          <div class="playlist-list" id="playlistContainer"></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
+  </div>
 
-  </main>
-
-  <!-- Firebase Config Modal -->
-  <div class="modal-backdrop" id="firebaseModal">
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-window">
       <div class="modal-header">
-        <h2>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12.5 2.5a.5.5 0 0 0-.96 0L9.4 8.7l-4.9.7a.5.5 0 0 0-.28.85l3.5 3.4-.8 4.9a.5.5 0 0 0 .73.53L12 16.8l4.4 2.3a.5.5 0 0 0 .73-.53l-.8-4.9 3.5-3.4a.5.5 0 0 0-.28-.85l-4.9-.7-2.14-6.2z"/></svg>
-          ফায়ারবেস কনফিগারেশন কোড
-        </h2>
-        <button class="modal-close" id="closeFirebaseModalBtn">&times;</button>
+        <h2 id="authModalTitle">লগইন মাধ্যম বেছে নিন</h2>
+        <button class="modal-close" id="closeAuthModalBtn" type="button" aria-label="বন্ধ করুন">&times;</button>
       </div>
-
       <div class="modal-body">
-        <p style="font-size: 0.85rem; color: var(--text-muted);">
-          এই অ্যাপ্লিকেশনটির Firebase কনফিগারেশন সরাসরি <code>index.html</code> ফাইলের <code>&lt;script&gt;</code> ট্যাগে অন্তর্ভুক্ত রয়েছে। নিচে সরাসরি সক্রিয় কোডটি দেখা যাচ্ছে:
-        </p>
+        <div class="auth-feedback" id="authFeedbackBox"></div>
 
-        <pre class="code-preview-block" id="activeFirebaseCodePreview"></pre>
-
-        <div class="form-group">
-          <label class="form-label" for="cfgApiKeyInput">API Key (apiKey)</label>
-          <input type="text" class="form-input" id="cfgApiKeyInput">
+        <div class="auth-provider-grid">
+          <button type="button" class="provider-btn" id="googleLoginBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64C4.57 19.74 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.76A5.99 5.99 0 0 1 6 12c0-.61.11-1.2.3-1.76V7.6H2.89A9.97 9.97 0 0 0 2 12c0 1.61.39 3.13 1.08 4.4l3.22-2.64z"/><path fill="#FBBC05" d="M12 6.04c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 3 14.75 2 12 2 8.01 2 4.57 4.26 2.89 7.6l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"/></svg>
+            Google লগইন
+          </button>
+          <button type="button" class="provider-btn facebook" id="facebookLoginBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook লগইন
+          </button>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="cfgProjectIdInput">Project ID (projectId)</label>
-          <input type="text" class="form-input" id="cfgProjectIdInput">
+        <div class="auth-section-box">
+          <div class="auth-section-title">
+            <span>Telegram লগইন</span>
+            <span id="telegramConfigStatus" style="font-size:0.71rem; color:var(--muted);"></span>
+          </div>
+          <div id="telegramWidgetContainer"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" class="form-input" id="telegramHandleInput" placeholder="@username বা নাম" style="flex:1; min-width:160px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="telegramQuickLoginBtn">চালু করুন</button>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="cfgStorageBucketInput">Storage Bucket (storageBucket)</label>
-          <input type="text" class="form-input" id="cfgStorageBucketInput">
+        <div class="auth-section-box">
+          <div class="auth-section-title"><span>ইমেইল বা সরাসরি নাম দিয়ে প্রবেশ</span></div>
+          <div class="form-row-2">
+            <input type="email" class="form-input" id="emailAuthInput" placeholder="ইমেইল">
+            <input type="password" class="form-input" id="passwordAuthInput" placeholder="পাসওয়ার্ড (৬+ অক্ষর)">
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="emailSignInBtn" style="flex:1;">ইমেইল লগইন</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="emailRegisterBtn" style="flex:1;">নতুন অ্যাকাউন্ট</button>
+          </div>
+          <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" class="form-input" id="guestNameInput" placeholder="আপনার নাম লিখুন..." style="flex:1; min-width:160px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="guestLoginBtn">দ্রুত প্রবেশ</button>
+          </div>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="cfgAuthDomainInput">Auth Domain (authDomain)</label>
-          <input type="text" class="form-input" id="cfgAuthDomainInput">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="cfgAppIdInput">App ID (appId)</label>
-          <input type="text" class="form-input" id="cfgAppIdInput">
-        </div>
-
-        <!-- Live Connection Test Status Feedback -->
-        <div id="connTestResult" style="display: none; padding: 12px 14px; border-radius: 8px; font-size: 0.82rem; line-height: 1.4;"></div>
-      </div>
-
-      <div class="modal-footer" style="flex-wrap: wrap;">
-        <button class="btn btn-secondary btn-sm" id="testFirebaseConnBtn" title="ফায়ারবেস সংযোগ পরীক্ষা করুন">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-          কানেকশন টেস্ট
-        </button>
-        <button class="btn btn-secondary btn-sm" id="resetFirebaseBtn" title="লোকাল মোডে রিসেট করুন">
-          লোকাল মোডে রিসেট
-        </button>
-        <button class="btn btn-secondary btn-sm" id="copyFirebaseCodeBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          কোড কপি
-        </button>
-        <button class="btn btn-primary btn-sm" id="saveFirebaseSettingsBtn">
-          কনফিগারেশন সেভ করুন
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Footer -->
-  <footer>
-    <p>StreamVault &bull; অল-ইন-ওয়ান সিঙ্গেল-পেজ ভিডিও আপলোডার ও প্লেয়ার &bull; সর্বোচ্চ ভিডিও সাইজ ১ জিবি (1024 MB)</p>
-  </footer>
-
-  <!-- ========================================================
-       APPLICATION LOGIC & FIREBASE SDK INTEGRATION
-       সমস্ত জাভাস্ক্রিপ্ট কোড সরাসরি এই index.html ফাইলেই বিদ্যমান
-       ======================================================== -->
   <script type="module">
-    // Optional imports for Firebase JS SDK v10 via official CDN:
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
-    import { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot, where, doc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import {
+      getAuth, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup,
+      signInWithEmailAndPassword, createUserWithEmailAndPassword, signInAnonymously,
+      updateProfile, onAuthStateChanged, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDocFromServer, onSnapshot,
+      query, where, limit, doc, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import {
+      getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
-    // Toast notification helper
+    const MAX_FILE_SIZE_BYTES = 1073741824; // 1 GB
+    const AUTH_SESSION_STORAGE_KEY = 'streamvault_custom_user_v1';
+    const CATEGORIES = [
+      'টিউটোরিয়াল',
+      'প্রযুক্তি',
+      'বিনোদন ও ফিল্ম',
+      'মিউজিক',
+      'গেমিং ও ভ্লগ',
+      'অন্যান্য'
+    ];
+    const OperationType = { CREATE: 'create', DELETE: 'delete', LIST: 'list' };
+
+    let firebaseAuth = null;
+    let firebaseDb = null;
+    let firebaseStorage = null;
+    let firebaseUser = null;
+    let customSessionUser = null;
+    let publicUnsubscribe = null;
+    let privateUnsubscribe = null;
+    let firestorePublicVideos = [];
+    let firestorePrivateVideos = [];
+    let serverPublicVideos = [];
+    let playlist = [];
+    let selectedFile = null;
+    let selectedFileDuration = '';
+    let selectedFileThumbnail = '';
+    let activeDeleteConfirmId = null;
+    let currentView = 'home';
+    let currentSearchQuery = '';
+    let currentCategoryFilter = '';
+    let currentSortOrder = 'newest';
+    let initialLoadCompleted = false;
+    let activeStudioTab = 'library';
+    let currentPlayingVideo = null;
+
+    const $ = (id) => document.getElementById(id);
+    const mainVideo = $('mainVideo');
+    const cinemaContainer = $('cinemaContainer');
+    const bigPlayBtn = $('bigPlayBtn');
+    const customControls = $('customControls');
+    const playIcon = $('playIcon');
+    const pauseIcon = $('pauseIcon');
+    const scrubberWrap = $('scrubberWrap');
+    const scrubberProgress = $('scrubberProgress');
+    const scrubberBuffer = $('scrubberBuffer');
+    const scrubberTooltip = $('scrubberTooltip');
+    const timeDisplay = $('timeDisplay');
+    const volumeRange = $('volumeRange');
+    const volHighIcon = $('volHighIcon');
+    const volMuteIcon = $('volMuteIcon');
+
+    const homeView = $('homeView');
+    const studioView = $('studioView');
+    const homeSearchInput = $('homeSearchInput');
+    const homeSearchClear = $('homeSearchClear');
+    const homeSortSelect = $('homeSortSelect');
+    const homeCategoryBar = $('homeCategoryBar');
+    const homeVideoGrid = $('homeVideoGrid');
+    const homeSkeletonGrid = $('homeSkeletonGrid');
+    const homeEmptyState = $('homeEmptyState');
+    const homeTotalCount = $('homeTotalCount');
+    const homeFirebaseSyncLabel = $('homeFirebaseSyncLabel');
+
+    const authModal = $('authModal');
+    const authFeedbackBox = $('authFeedbackBox');
+    const videoFileInput = $('videoFileInput');
+    const videoTitleInput = $('videoTitleInput');
+    const videoCategorySelect = $('videoCategorySelect');
+    const videoVisibilitySelect = $('videoVisibilitySelect');
+    const videoDescInput = $('videoDescInput');
+    const startUploadBtn = $('startUploadBtn');
+    const uploadProgressBox = $('uploadProgressBox');
+
     function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
+      const container = $('toastContainer');
       const toast = document.createElement('div');
       toast.className = `toast ${type}`;
       toast.textContent = message;
       container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 4000);
+      setTimeout(() => toast.remove(), 3500);
     }
 
-    const MAX_FILE_SIZE_BYTES = 1073741824; // 1 GB
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
-    // State
-    let firebaseAppInstance = null;
-    let firebaseAuthInstance = null;
-    let firebaseStorageInstance = null;
-    let firebaseFirestoreInstance = null;
-    let currentUser = null;
-    let syncUnsubscribe = null;
-    let selectedFile = null;
-    let activeUploadTask = null;
-    let currentVideoIndex = 0;
-    let playlist = [];
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 Bytes';
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return `${(bytes / Math.pow(1024, i)).toFixed(2)} ${sizes[i]}`;
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds <= 0) return '00:00';
+      const sec = Math.round(seconds);
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function handleFirestoreError(error, operationType, path) {
+      const user = firebaseAuth?.currentUser;
+      console.error('Firestore Error:', JSON.stringify({
+        error: error?.message || String(error),
+        uid: user?.uid || null,
+        operationType,
+        path
+      }));
+    }
 
     function getDemoVideo() {
       return {
         id: 'demo-1',
-        title: 'Big Buck Bunny (অফিসিয়াল ডেমো ভিডিও)',
-        category: 'বিনোদন ও সিনেমা',
-        desc: 'ওপেন সোর্স অ্যানিমেশন টেস্ট ভিডিও। আপনার নিজস্ব ভিডিও ফাইল (সর্বোচ্চ ১ জিবি) আপলোড করতে লগইন করুন।',
+        userId: 'system',
+        uploaderName: 'অফিসিয়াল ডেমো',
+        visibility: 'public',
+        title: 'Big Buck Bunny (ডেমো ভিডিও)',
+        category: 'বিনোদন ও ফিল্ম',
+        desc: 'ওপেন সোর্স অ্যানিমেশন ডেমো ভিডিও।',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-        sizeFormatted: '১৫৮.৪ এমবি',
+        sizeFormatted: '158.40 MB',
         sizeBytes: 166099500,
         source: 'সিডিএন',
         duration: '09:56',
-        createdAt: new Date().toLocaleDateString('bn-BD')
+        createdAtMs: 0
       };
     }
 
-    // Helper: format bytes into readable Bengali & English string
-    function formatBytes(bytes) {
-      if (bytes === 0) return '0 Bytes';
-      const k = 1024;
-      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      const val = (bytes / Math.pow(k, i)).toFixed(2);
-      return `${val} ${sizes[i]}`;
+    function initCategoriesUI() {
+      homeCategoryBar.innerHTML = `<button type="button" class="home-cat-btn active" data-category="">সকল</button>` +
+        CATEGORIES.map((c) => `<button type="button" class="home-cat-btn" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+      videoCategorySelect.innerHTML = CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     }
 
-    // Helper: format seconds to mm:ss or hh:mm:ss
-    function formatTime(seconds) {
-      if (isNaN(seconds) || seconds <= 0) return '00:00';
-      const sec = Math.max(1, Math.round(seconds));
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      const h = Math.floor(m / 60);
-      if (h > 0) {
-        return `${h}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    function getActiveUser() {
+      if (firebaseUser && !firebaseUser.isAnonymous) {
+        const p = firebaseUser.providerData?.[0]?.providerId || 'google';
+        const authProvider = p.includes('facebook') ? 'facebook' : p.includes('password') ? 'email' : 'google';
+        return {
+          uid: firebaseUser.uid,
+          displayName: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'ব্যবহারকারী',
+          photoURL: firebaseUser.photoURL || '',
+          authProvider
+        };
       }
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (customSessionUser) {
+        return {
+          uid: firebaseUser?.uid || customSessionUser.uid,
+          displayName: customSessionUser.displayName || 'ব্যবহারকারী',
+          photoURL: customSessionUser.photoURL || '',
+          authProvider: customSessionUser.provider || 'telegram'
+        };
+      }
+      if (firebaseUser) {
+        return {
+          uid: firebaseUser.uid,
+          displayName: firebaseUser.displayName || 'কমিউনিটি ব্যবহারকারী',
+          photoURL: '',
+          authProvider: 'guest'
+        };
+      }
+      return null;
     }
 
-    // DOM Elements
-    const mainVideo = document.getElementById('mainVideo');
-    const cinemaContainer = document.getElementById('cinemaContainer');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const playIcon = document.getElementById('playIcon');
-    const pauseIcon = document.getElementById('pauseIcon');
-    const scrubberWrap = document.getElementById('scrubberWrap');
-    const scrubberProgress = document.getElementById('scrubberProgress');
-    const scrubberBuffer = document.getElementById('scrubberBuffer');
-    const timeDisplay = document.getElementById('timeDisplay');
-    const skipBackBtn = document.getElementById('skipBackBtn');
-    const skipFwdBtn = document.getElementById('skipFwdBtn');
-    const muteToggleBtn = document.getElementById('muteToggleBtn');
-    const volHighIcon = document.getElementById('volHighIcon');
-    const volMuteIcon = document.getElementById('volMuteIcon');
-    const volumeRange = document.getElementById('volumeRange');
-    const playbackSpeedSelect = document.getElementById('playbackSpeedSelect');
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
-
-    const currentVideoTitle = document.getElementById('currentVideoTitle');
-    const currentVideoDesc = document.getElementById('currentVideoDesc');
-    const currentSourceBadge = document.getElementById('currentSourceBadge');
-    const currentSizeBadge = document.getElementById('currentSizeBadge');
-    const currentFormatBadge = document.getElementById('currentFormatBadge');
-    const downloadCurrentBtn = document.getElementById('downloadCurrentBtn');
-
-    // Auth DOM
-    const loginBtn = document.getElementById('loginBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const userInfo = document.getElementById('userInfo');
-    const userPhoto = document.getElementById('userPhoto');
-    const userName = document.getElementById('userName');
-
-    // Sidebar & Upload DOM
-    const tabUploadBtn = document.getElementById('tabUploadBtn');
-    const tabLibraryBtn = document.getElementById('tabLibraryBtn');
-    const tabTeraboxBtn = document.getElementById('tabTeraboxBtn');
-    const uploadTabContent = document.getElementById('uploadTabContent');
-    const libraryTabContent = document.getElementById('libraryTabContent');
-    const teraboxTabContent = document.getElementById('teraboxTabContent');
-    const libraryCount = document.getElementById('libraryCount');
-    const playlistContainer = document.getElementById('playlistContainer');
-    const librarySearchInput = document.getElementById('librarySearchInput');
-    const librarySearchClear = document.getElementById('librarySearchClear');
-    const libraryCategoryFilter = document.getElementById('libraryCategoryFilter');
-    const resetCategoryFilterBtn = document.getElementById('resetCategoryFilterBtn');
-    const categoryChipsContainer = document.getElementById('categoryChipsContainer');
-    const filterStatusBar = document.getElementById('filterStatusBar');
-    const filterStatusText = document.getElementById('filterStatusText');
-    const filterResultsCount = document.getElementById('filterResultsCount');
-
-    // Terabox DOM
-    const teraboxUrlInput = document.getElementById('teraboxUrlInput');
-    const teraboxFetchBtn = document.getElementById('teraboxFetchBtn');
-    const teraboxResults = document.getElementById('teraboxResults');
-
-    const videoFileInput = document.getElementById('videoFileInput');
-    const selectedFileCard = document.getElementById('selectedFileCard');
-    const selectedFileName = document.getElementById('selectedFileName');
-    const selectedFileSize = document.getElementById('selectedFileSize');
-    const clearSelectedFileBtn = document.getElementById('clearSelectedFileBtn');
-    const sizeErrorBanner = document.getElementById('sizeErrorBanner');
-    const sizeErrorDetails = document.getElementById('sizeErrorDetails');
-    const dropzoneArea = document.getElementById('dropzoneArea');
-
-    const videoTitleInput = document.getElementById('videoTitleInput');
-    const videoCategorySelect = document.getElementById('videoCategorySelect');
-    const videoDescInput = document.getElementById('videoDescInput');
-    const startUploadBtn = document.getElementById('startUploadBtn');
-    const startUploadBtnText = document.getElementById('startUploadBtnText');
-    const storageModeHint = document.getElementById('storageModeHint');
-
-    const uploadProgressBox = document.getElementById('uploadProgressBox');
-    const uploadPercentLabel = document.getElementById('uploadPercentLabel');
-    const uploadProgressFill = document.getElementById('uploadProgressFill');
-    const uploadTransferredStats = document.getElementById('uploadTransferredStats');
-
-    // Firebase Modal Elements
-    const firebaseModal = document.getElementById('firebaseModal');
-    const openFirebaseModalBtn = document.getElementById('openFirebaseModalBtn');
-    const closeFirebaseModalBtn = document.getElementById('closeFirebaseModalBtn');
-    const activeFirebaseCodePreview = document.getElementById('activeFirebaseCodePreview');
-    const copyFirebaseCodeBtn = document.getElementById('copyFirebaseCodeBtn');
-    const saveFirebaseSettingsBtn = document.getElementById('saveFirebaseSettingsBtn');
-    const testFirebaseConnBtn = document.getElementById('testFirebaseConnBtn');
-    const resetFirebaseBtn = document.getElementById('resetFirebaseBtn');
-    const connTestResult = document.getElementById('connTestResult');
-    const cfgApiKeyInput = document.getElementById('cfgApiKeyInput');
-    const cfgProjectIdInput = document.getElementById('cfgProjectIdInput');
-    const cfgStorageBucketInput = document.getElementById('cfgStorageBucketInput');
-    const cfgAuthDomainInput = document.getElementById('cfgAuthDomainInput');
-    const cfgAppIdInput = document.getElementById('cfgAppIdInput');
-    const firebaseStatusPill = document.getElementById('firebaseStatusPill');
-    const firebaseStatusText = document.getElementById('firebaseStatusText');
-    const statusDot = document.getElementById('statusDot');
-    const quickUploadBtn = document.getElementById('quickUploadBtn');
-    const loadDemoVideoBtn = document.getElementById('loadDemoVideoBtn');
-
-    // --- Firebase Logic ---
-    function isFirebaseConfigured() {
-      return window.firebaseConfig && 
-             window.firebaseConfig.apiKey && 
-             !window.firebaseConfig.apiKey.includes('SAMPLE') &&
-             window.firebaseConfig.projectId && 
-             !window.firebaseConfig.projectId.includes('sample');
-    }
-
-    function initFirebase() {
-      if (firebaseAppInstance) return;
-      const isConfigured = isFirebaseConfigured();
-      
-      if (isConfigured) {
-        statusDot.className = 'status-dot online';
-        firebaseStatusText.textContent = 'ক্লাউড সিঙ্ক সক্রিয়';
-        storageModeHint.textContent = 'আপনার ভিডিও ক্লাউডে সংরক্ষিত হবে এবং যেকোনো ডিভাইস থেকে পাওয়া যাবে।';
-      } else {
-        statusDot.className = 'status-dot local';
-        firebaseStatusText.textContent = 'লোকাল মোড (সেভড)';
-        storageModeHint.textContent = 'ভিডিও আপনার ব্রাউজারে স্থায়ীভাবে সেভ হবে। ক্লাউডে সেভ করতে লগইন ও কনফিগ করুন।';
-      }
-
-      // Update Modal inputs
-      if (window.firebaseConfig) {
-        cfgApiKeyInput.value = window.firebaseConfig.apiKey || '';
-        cfgProjectIdInput.value = window.firebaseConfig.projectId || '';
-        cfgStorageBucketInput.value = window.firebaseConfig.storageBucket || '';
-        cfgAuthDomainInput.value = window.firebaseConfig.authDomain || '';
-        if (cfgAppIdInput) cfgAppIdInput.value = window.firebaseConfig.appId || '';
-        activeFirebaseCodePreview.textContent = JSON.stringify(window.firebaseConfig, null, 2);
-      }
-
-      if (!isConfigured) {
-        playlist = [getDemoVideo()];
-        renderPlaylist();
-        loadVideo(playlist[0]);
+    function updateAuthUI() {
+      const user = getActiveUser();
+      const loginBtn = $('loginBtn');
+      const userInfo = $('userInfo');
+      if (!user) {
+        loginBtn.style.display = 'inline-flex';
+        userInfo.classList.remove('visible');
         return;
       }
+      loginBtn.style.display = 'none';
+      userInfo.classList.add('visible');
+      $('userName').textContent = user.displayName;
+      $('userProviderBadge').textContent = user.authProvider;
+      $('userAvatarFallback').textContent = (user.displayName || 'U').trim().charAt(0).toUpperCase();
+      const userPhoto = $('userPhoto');
+      if (user.photoURL) {
+        userPhoto.src = user.photoURL;
+        userPhoto.style.display = 'block';
+        $('userAvatarFallback').style.display = 'none';
+        userPhoto.onerror = () => { userPhoto.style.display = 'none'; $('userAvatarFallback').style.display = 'block'; };
+      } else {
+        userPhoto.style.display = 'none';
+        $('userAvatarFallback').style.display = 'block';
+      }
+    }
+
+    function setAuthFeedback(message, type = 'info') {
+      authFeedbackBox.className = message ? `auth-feedback ${type}` : 'auth-feedback';
+      authFeedbackBox.innerHTML = message || '';
+    }
+
+    function openAuthModal(hint = '') {
+      setAuthFeedback(hint, hint ? 'info' : '');
+      authModal.classList.add('open');
+      fetch('/api/auth/config').then((r) => r.json()).then((cfg) => {
+        if (cfg.telegramEnabled && cfg.telegramBotUsername) {
+          $('telegramConfigStatus').textContent = 'বট সক্রিয়';
+          const box = $('telegramWidgetContainer');
+          box.innerHTML = '';
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://telegram.org/js/telegram-widget.js?22';
+          s.setAttribute('data-telegram-login', cfg.telegramBotUsername);
+          s.setAttribute('data-size', 'medium');
+          s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+          box.appendChild(s);
+        } else {
+          $('telegramConfigStatus').textContent = 'কুইক মোড';
+        }
+      }).catch(() => {});
+    }
+
+    function loginWithLocalProfile(name, provider) {
+      const cleanName = String(name || '').trim().slice(0, 80);
+      if (!cleanName) return setAuthFeedback('আপনার নাম বা ইউজারনেম লিখুন।', 'error');
+      const slug = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'user';
+      customSessionUser = { uid: `${provider}_${slug}_${Date.now().toString(36)}`, displayName: cleanName, photoURL: '', provider };
+      localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(customSessionUser));
+      updateAuthUI();
+      authModal.classList.remove('open');
+      showToast(`স্বাগতম, ${cleanName}!`, 'success');
+    }
+
+    window.onTelegramAuth = async (tgUser) => {
+      try {
+        const res = await fetch('/api/auth/telegram', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tgUser)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Telegram যাচাই ব্যর্থ।');
+        customSessionUser = data.user;
+        localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(customSessionUser));
+        updateAuthUI();
+        authModal.classList.remove('open');
+        showToast(`লগইন সফল: ${customSessionUser.displayName}`, 'success');
+      } catch (err) {
+        setAuthFeedback(escapeHtml(err.message), 'error');
+      }
+    };
+
+    async function ensureFirebaseAuthSession() {
+      if (!firebaseAuth) return null;
+      if (firebaseAuth.currentUser) return firebaseAuth.currentUser;
+      try {
+        const cred = await signInAnonymously(firebaseAuth);
+        firebaseUser = cred.user;
+        return cred.user;
+      } catch {
+        return null;
+      }
+    }
+
+    function getVideoTimestampMs(item) {
+      if (!item) return 0;
+      if (item.createdAt?.toMillis) return item.createdAt.toMillis();
+      if (item.createdAt?.seconds) return item.createdAt.seconds * 1000;
+      return Number(item.createdAtMs) || 0;
+    }
+
+    function rebuildMergedPlaylist() {
+      const map = new Map();
+      [...firestorePrivateVideos, ...firestorePublicVideos, ...serverPublicVideos].forEach((item) => {
+        if (item?.url && !map.has(item.id || item.url)) map.set(item.id || item.url, item);
+      });
+      const merged = Array.from(map.values()).sort((a, b) => getVideoTimestampMs(b) - getVideoTimestampMs(a));
+      playlist = [...merged, getDemoVideo()];
+      initialLoadCompleted = true;
+      renderAllVideoViews();
+
+      const sharedId = new URLSearchParams(window.location.search).get('v');
+      if (sharedId && !window.__sharedVideoLoaded) {
+        const found = playlist.find((v) => v.id === sharedId);
+        if (found) {
+          window.__sharedVideoLoaded = true;
+          loadVideo(found, false);
+          setView('watch');
+          return;
+        }
+      }
+      if (!mainVideo.getAttribute('data-loaded') && playlist.length > 0) loadVideo(playlist[0], false);
+    }
+
+    async function fetchServerPublicVideos() {
+      try {
+        const res = await fetch('/api/public-videos');
+        if (res.ok) {
+          const data = await res.json();
+          serverPublicVideos = Array.isArray(data.videos) ? data.videos : [];
+        }
+      } catch { /* ignore */ }
+      rebuildMergedPlaylist();
+    }
+
+    function initApp() {
+      initCategoriesUI();
+      try { customSessionUser = JSON.parse(localStorage.getItem(AUTH_SESSION_STORAGE_KEY) || 'null'); } catch { customSessionUser = null; }
+      updateAuthUI();
+      fetchServerPublicVideos();
 
       try {
-        firebaseAppInstance = initializeApp(window.firebaseConfig);
-        firebaseAuthInstance = getAuth(firebaseAppInstance);
-        firebaseStorageInstance = getStorage(firebaseAppInstance);
-        firebaseFirestoreInstance = getFirestore(firebaseAppInstance);
-        setupAuthListener();
+        const app = initializeApp(window.firebaseConfig);
+        firebaseAuth = getAuth(app);
+        firebaseDb = getFirestore(app, window.firebaseConfig.firestoreDatabaseId);
+        firebaseStorage = getStorage(app);
+
+        getDocFromServer(doc(firebaseDb, 'test', 'connection'))
+          .then(() => { homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়'; })
+          .catch((err) => {
+            const msg = err?.message || '';
+            homeFirebaseSyncLabel.textContent = msg.includes('permission') || msg.includes('PERMISSION_DENIED')
+              ? 'Firebase ক্লাউড সক্রিয়' : 'সার্ভার সিঙ্ক সক্রিয়';
+          });
+
+        publicUnsubscribe = onSnapshot(
+          query(collection(firebaseDb, 'videos'), where('visibility', '==', 'public'), limit(50)),
+          (snap) => {
+            firestorePublicVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়';
+            rebuildMergedPlaylist();
+          },
+          (err) => { handleFirestoreError(err, OperationType.LIST, 'videos(public)'); }
+        );
+
+        onAuthStateChanged(firebaseAuth, (user) => {
+          firebaseUser = user;
+          updateAuthUI();
+          if (privateUnsubscribe) { privateUnsubscribe(); privateUnsubscribe = null; }
+          if (!user?.uid) { firestorePrivateVideos = []; rebuildMergedPlaylist(); return; }
+          privateUnsubscribe = onSnapshot(
+            query(collection(firebaseDb, 'videos'), where('userId', '==', user.uid), limit(50)),
+            (snap) => { firestorePrivateVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() })); rebuildMergedPlaylist(); },
+            (err) => { handleFirestoreError(err, OperationType.LIST, 'videos(owner)'); }
+          );
+        });
       } catch (err) {
         console.error('Firebase Init Error:', err);
+        homeFirebaseSyncLabel.textContent = 'সার্ভার মোড';
+        rebuildMergedPlaylist();
       }
     }
 
-    function setupAuthListener() {
-      onAuthStateChanged(firebaseAuthInstance, (user) => {
-        currentUser = user;
-        if (user) {
-          loginBtn.style.display = 'none';
-          userInfo.style.display = 'flex';
-          userPhoto.src = user.photoURL || 'https://placehold.co/40x40?text=User';
-          userName.textContent = user.displayName || 'ব্যবহারকারী';
-          showToast(`স্বাগতম, ${user.displayName}!`, 'success');
-          setupSyncListener();
-        } else {
-          loginBtn.style.display = 'flex';
-          userInfo.style.display = 'none';
-          if (syncUnsubscribe) syncUnsubscribe();
-          playlist = [getDemoVideo()];
-          renderPlaylist();
-          loadVideo(playlist[0]);
-        }
-      });
-    }
-
-    async function login() {
-      const provider = new GoogleAuthProvider();
-      try {
-        await signInWithPopup(firebaseAuthInstance, provider);
-      } catch (err) {
-        console.error("Login Error:", err);
-        showToast("লগইন করতে ব্যর্থ হয়েছে।", "error");
-      }
-    }
-
-    async function logout() {
-      try {
-        await signOut(firebaseAuthInstance);
-        showToast("লগআউট করা হয়েছে।", "info");
-      } catch (err) {
-        console.error("Logout Error:", err);
-      }
-    }
-
-    function setupSyncListener() {
-      if (!firebaseFirestoreInstance || !currentUser) return;
-      if (syncUnsubscribe) syncUnsubscribe();
-
-      const q = query(
-        collection(firebaseFirestoreInstance, 'videos'),
-        where('userId', '==', currentUser.uid),
-        orderBy('createdAt', 'desc')
-      );
-
-      syncUnsubscribe = onSnapshot(q, (snapshot) => {
-        const cloudVideos = [];
-        snapshot.forEach((docSnap) => {
-          cloudVideos.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        
-        const demo = getDemoVideo();
-        playlist = [...cloudVideos, demo];
-        renderPlaylist();
-        
-        if (!mainVideo.src && playlist.length > 0) {
-          loadVideo(playlist[0]);
-        }
-      }, (err) => {
-        console.error("Sync Error:", err);
-      });
-    }
-
-    // --- UI Helpers ---
+    // View & Tab Navigation
     function setTab(tab) {
-      [uploadTabContent, libraryTabContent, teraboxTabContent].forEach(el => el.classList.remove('active'));
-      [tabUploadBtn, tabLibraryBtn, tabTeraboxBtn].forEach(el => el.classList.remove('active'));
-
-      if (tab === 'upload') {
-        uploadTabContent.classList.add('active');
-        tabUploadBtn.classList.add('active');
-      } else if (tab === 'terabox') {
-        teraboxTabContent.classList.add('active');
-        tabTeraboxBtn.classList.add('active');
-      } else {
-        libraryTabContent.classList.add('active');
-        tabLibraryBtn.classList.add('active');
-      }
+      activeStudioTab = tab;
+      const panes = { upload: $('uploadTabContent'), terabox: $('teraboxTabContent'), library: $('libraryTabContent') };
+      const btns = { upload: $('tabUploadBtn'), terabox: $('tabTeraboxBtn'), library: $('tabLibraryBtn') };
+      Object.keys(panes).forEach((k) => {
+        panes[k].classList.toggle('active', k === tab);
+        btns[k].classList.toggle('active', k === tab);
+        btns[k].setAttribute('aria-selected', k === tab ? 'true' : 'false');
+      });
+      $('studioBreadcrumbText').textContent = tab === 'upload' ? 'হোম / ভিডিও আপলোড' : tab === 'terabox' ? 'হোম / Terabox' : 'হোম / ভিডিও প্লেয়ার';
+      updateTopNavHighlight();
     }
 
-    function loadVideo(item) {
-      if (!item) return;
+    function updateTopNavHighlight() {
+      ['navHomeBtn', 'navWatchBtn', 'navUploadBtn', 'navTeraboxBtn'].forEach((id) => $(id).classList.remove('active'));
+      if (currentView === 'home') $('navHomeBtn').classList.add('active');
+      else if (activeStudioTab === 'upload') $('navUploadBtn').classList.add('active');
+      else if (activeStudioTab === 'terabox') $('navTeraboxBtn').classList.add('active');
+      else $('navWatchBtn').classList.add('active');
+    }
+
+    function setView(view, studioTab = null) {
+      currentView = view === 'watch' ? 'watch' : 'home';
+      homeView.classList.toggle('active', currentView === 'home');
+      studioView.classList.toggle('active', currentView === 'watch');
+      if (currentView === 'watch' && studioTab) setTab(studioTab);
+      else updateTopNavHighlight();
+    }
+
+    // Video Player
+    function updatePlayPauseUI() {
+      const paused = mainVideo.paused;
+      playIcon.style.display = paused ? 'block' : 'none';
+      pauseIcon.style.display = paused ? 'none' : 'block';
+      bigPlayBtn.classList.toggle('hidden', !paused);
+      customControls.classList.toggle('visible', paused);
+    }
+
+    function loadVideo(item, autoPlay = true) {
+      if (!item?.url) return;
+      currentPlayingVideo = item;
+      mainVideo.setAttribute('data-loaded', '1');
       mainVideo.src = item.url;
       mainVideo.load();
-      mainVideo.play().catch(() => {});
+      if (autoPlay) mainVideo.play().catch(() => {});
 
-      currentVideoTitle.textContent = item.title;
-      currentVideoDesc.textContent = item.desc || '';
-      currentSourceBadge.textContent = item.source || 'ক্লাউড';
-      currentSizeBadge.textContent = `ফাইলের আকার: ${item.sizeFormatted}`;
-      if (currentFormatBadge) currentFormatBadge.textContent = item.category || 'ভিডিও';
-      downloadCurrentBtn.href = item.url;
-      
+      $('currentVideoTitle').textContent = item.title || 'ভিডিও';
+      $('currentVideoDesc').textContent = item.desc || '';
+      $('currentUploaderName').textContent = item.uploaderName || 'কমিউনিটি';
+      $('currentSourceBadge').textContent = item.source || 'সার্ভার';
+      $('currentSizeBadge').textContent = item.sizeFormatted || '';
+      $('currentFormatBadge').textContent = item.category || 'অন্যান্য';
+      $('currentVisibilityTag').textContent = item.visibility === 'private' ? 'প্রাইভেট' : 'পাবলিক';
+      $('downloadCurrentBtn').href = item.url;
+      updatePlayPauseUI();
       renderPlaylist();
     }
 
-    function renderPlaylist() {
-      playlistContainer.innerHTML = '';
-      libraryCount.textContent = playlist.length;
+    function togglePlayPause() {
+      mainVideo.paused ? mainVideo.play().catch(() => {}) : mainVideo.pause();
+    }
 
-      const queryText = librarySearchInput.value.toLowerCase();
-      const catFilter = libraryCategoryFilter.value;
+    $('playPauseBtn').onclick = togglePlayPause;
+    bigPlayBtn.onclick = togglePlayPause;
+    mainVideo.onclick = togglePlayPause;
+    mainVideo.onplay = updatePlayPauseUI;
+    mainVideo.onpause = updatePlayPauseUI;
+    mainVideo.onended = updatePlayPauseUI;
 
-      const filtered = playlist.filter(v => {
-        const matchesSearch = (v.title || '').toLowerCase().includes(queryText);
-        const matchesCat = !catFilter || v.category === catFilter;
-        return matchesSearch && matchesCat;
-      });
-
-      if (filtered.length === 0) {
-        playlistContainer.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-dim);">কোনো ভিডিও নেই</div>';
-        return;
+    mainVideo.onloadedmetadata = () => {
+      timeDisplay.textContent = `${formatTime(mainVideo.currentTime)} / ${formatTime(mainVideo.duration)}`;
+    };
+    mainVideo.ontimeupdate = () => {
+      const dur = Number.isFinite(mainVideo.duration) && mainVideo.duration > 0 ? mainVideo.duration : 0;
+      scrubberProgress.style.width = dur > 0 ? `${Math.min(100, (mainVideo.currentTime / dur) * 100)}%` : '0%';
+      timeDisplay.textContent = `${formatTime(mainVideo.currentTime)} / ${formatTime(dur)}`;
+    };
+    mainVideo.onprogress = () => {
+      const dur = Number.isFinite(mainVideo.duration) && mainVideo.duration > 0 ? mainVideo.duration : 0;
+      if (dur > 0 && mainVideo.buffered.length > 0) {
+        scrubberBuffer.style.width = `${Math.min(100, (mainVideo.buffered.end(mainVideo.buffered.length - 1) / dur) * 100)}%`;
       }
+    };
 
-      filtered.forEach((item) => {
-        const isActive = mainVideo.src === item.url;
-        const itemEl = document.createElement('div');
-        itemEl.className = `video-item ${isActive ? 'active' : ''}`;
-        
-        const thumbHtml = item.thumbnail
-          ? `<img src="${item.thumbnail}" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">`
-          : `<svg width="24" height="24" viewBox="0 0 24 24" fill="#3b82f6"><path d="M8 5v14l11-7z"/></svg>`;
+    scrubberWrap.onclick = (e) => {
+      const dur = Number.isFinite(mainVideo.duration) ? mainVideo.duration : 0;
+      if (!dur) return;
+      const rect = scrubberWrap.getBoundingClientRect();
+      mainVideo.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * dur;
+    };
+    scrubberWrap.onmousemove = (e) => {
+      const dur = Number.isFinite(mainVideo.duration) ? mainVideo.duration : 0;
+      if (!dur) return;
+      const rect = scrubberWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      scrubberTooltip.style.left = `${ratio * 100}%`;
+      scrubberTooltip.textContent = formatTime(ratio * dur);
+      scrubberTooltip.style.display = 'block';
+    };
+    scrubberWrap.onmouseleave = () => { scrubberTooltip.style.display = 'none'; };
 
-        itemEl.innerHTML = `
-          <div class="item-thumb-box">${thumbHtml}<span class="item-duration-tag">${item.duration || 'ভিডিও'}</span></div>
-          <div class="item-info">
-            <div class="item-title">${item.title}</div>
-            <div class="item-sub">${item.sizeFormatted} &bull; ${item.category}</div>
-          </div>
-          <div class="item-actions">
-             ${item.id !== 'demo-1' ? `
-              <button class="btn-icon-sm delete-btn" title="মুছুন">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              </button>
-            ` : ''}
-          </div>
-        `;
-        
-        itemEl.onclick = () => loadVideo(item);
-        const delBtn = itemEl.querySelector('.delete-btn');
-        if (delBtn) {
-          delBtn.onclick = (e) => {
-            e.stopPropagation();
-            deleteVideo(item);
-          };
-        }
-        playlistContainer.appendChild(itemEl);
+    $('skipBackBtn').onclick = () => { mainVideo.currentTime = Math.max(0, mainVideo.currentTime - 10); };
+    $('skipFwdBtn').onclick = () => { mainVideo.currentTime += 10; };
+    $('muteToggleBtn').onclick = () => {
+      mainVideo.muted = !mainVideo.muted;
+      const muted = mainVideo.muted || mainVideo.volume === 0;
+      volHighIcon.style.display = muted ? 'none' : 'block';
+      volMuteIcon.style.display = muted ? 'block' : 'none';
+      volumeRange.value = mainVideo.muted ? '0' : String(mainVideo.volume);
+    };
+    volumeRange.oninput = (e) => {
+      mainVideo.volume = parseFloat(e.target.value);
+      mainVideo.muted = mainVideo.volume === 0;
+      volHighIcon.style.display = mainVideo.muted ? 'none' : 'block';
+      volMuteIcon.style.display = mainVideo.muted ? 'block' : 'none';
+    };
+    $('playbackSpeedSelect').onchange = (e) => { mainVideo.playbackRate = parseFloat(e.target.value) || 1; };
+    $('pipBtn').onclick = () => {
+      if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+      else if (mainVideo.requestPictureInPicture) mainVideo.requestPictureInPicture().catch(() => {});
+    };
+    $('fullscreenBtn').onclick = () => {
+      document.fullscreenElement ? document.exitFullscreen?.() : cinemaContainer.requestFullscreen?.();
+    };
+
+    $('copyShareLinkBtn').onclick = async () => {
+      const target = currentPlayingVideo || playlist[0];
+      if (!target) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?v=${encodeURIComponent(target.id)}`;
+      await navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      showToast('শেয়ার লিংক কপি হয়েছে!', 'success');
+    };
+
+    // Filtering, Home Grid & Playlist
+    function getFilteredSortedVideos() {
+      const q = currentSearchQuery.trim().toLowerCase();
+      return playlist.filter((v) => {
+        const matchQ = !q || (v.title || '').toLowerCase().includes(q) || (v.desc || '').toLowerCase().includes(q) ||
+          (v.uploaderName || '').toLowerCase().includes(q) || (v.category || '').toLowerCase().includes(q);
+        const matchC = !currentCategoryFilter || v.category === currentCategoryFilter;
+        return matchQ && matchC;
+      }).sort((a, b) => {
+        if (currentSortOrder === 'oldest') return getVideoTimestampMs(a) - getVideoTimestampMs(b);
+        if (currentSortOrder === 'largest') return (Number(b.sizeBytes) || 0) - (Number(a.sizeBytes) || 0);
+        return getVideoTimestampMs(b) - getVideoTimestampMs(a);
       });
+    }
+
+    function canDeleteVideo(item, activeUser) {
+      return item.id !== 'demo-1' && activeUser && (
+        item.userId === activeUser.uid ||
+        (firebaseUser && item.userId === firebaseUser.uid) ||
+        (customSessionUser && item.userId === customSessionUser.uid)
+      );
     }
 
     async function deleteVideo(item) {
-      if (!confirm(`আপনি কি "${item.title}" মুছে ফেলতে চান?`)) return;
+      const user = getActiveUser();
+      if (!user) return showToast('মুছে ফেলার জন্য লগইন প্রয়োজন।', 'info');
       try {
-        if (firebaseFirestoreInstance && currentUser) {
-          await deleteDoc(doc(firebaseFirestoreInstance, 'videos', item.id));
-          showToast("সফলভাবে মুছে ফেলা হয়েছে।", "success");
-        } else {
-          showToast("মুছে ফেলার জন্য লগইন প্রয়োজন।", "info");
+        if (firebaseDb && firebaseUser && item.userId === firebaseUser.uid) {
+          await deleteDoc(doc(firebaseDb, 'videos', item.id)).catch((err) => {
+            handleFirestoreError(err, OperationType.DELETE, `videos/${item.id}`);
+          });
         }
-      } catch (err) {
-        console.error("Delete Error:", err);
+        if (item.storagePath && firebaseStorage && firebaseUser) {
+          deleteObject(storageRef(firebaseStorage, item.storagePath)).catch(() => {});
+        }
+        await fetch(`/api/public-videos/${encodeURIComponent(item.id)}`, {
+          method: 'DELETE', headers: { 'x-user-id': item.userId || user.uid }
+        }).catch(() => {});
+        await fetchServerPublicVideos();
+        showToast('ভিডিওটি মুছে ফেলা হয়েছে।', 'success');
+      } catch {
+        showToast('ভিডিও মুছতে সমস্যা হয়েছে।', 'error');
       }
     }
 
-    // --- Upload / Terabox ---
-    videoFileInput.onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (file.size > MAX_FILE_SIZE_BYTES) {
-        showToast("ফাইল ১ জিবি-র বেশি!", "error");
+    function renderHomeGrid() {
+      if (!initialLoadCompleted) {
+        homeSkeletonGrid.style.display = 'grid';
+        homeVideoGrid.style.display = 'none';
+        homeEmptyState.classList.remove('visible');
         return;
       }
-      selectedFile = file;
-      selectedFileName.textContent = file.name;
-      selectedFileSize.textContent = formatBytes(file.size);
-      selectedFileCard.style.display = 'flex';
-      videoTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
-    };
+      homeSkeletonGrid.style.display = 'none';
+      const items = getFilteredSortedVideos();
+      homeTotalCount.textContent = String(items.length);
+      homeSearchClear.style.display = currentSearchQuery.trim() ? 'flex' : 'none';
 
-    startUploadBtn.onclick = async () => {
-      if (!currentUser) return showToast("আপলোড করতে লগইন করুন।", "error");
-      if (!selectedFile) return;
-
-      const title = videoTitleInput.value.trim() || selectedFile.name;
-      const category = videoCategorySelect.value;
-      const desc = videoDescInput.value.trim();
-
-      const storageRef = ref(firebaseStorageInstance, `videos/${currentUser.uid}/${Date.now()}_${selectedFile.name}`);
-      activeUploadTask = uploadBytesResumable(storageRef, selectedFile);
-
-      uploadProgressBox.style.display = 'block';
-      startUploadBtn.disabled = true;
-
-      activeUploadTask.on('state_changed', 
-        (snap) => {
-          const p = (snap.bytesTransferred / snap.totalBytes) * 100;
-          uploadProgressFill.style.width = p + '%';
-          uploadPercentLabel.textContent = Math.round(p) + '%';
-          uploadTransferredStats.textContent = `${formatBytes(snap.bytesTransferred)} / ${formatBytes(snap.totalBytes)}`;
-        },
-        (err) => {
-          showToast(`ত্রুটি: ${err.message}`, "error");
-          startUploadBtn.disabled = false;
-        },
-        async () => {
-          const url = await getDownloadURL(activeUploadTask.snapshot.ref);
-          await addDoc(collection(firebaseFirestoreInstance, 'videos'), {
-            userId: currentUser.uid,
-            title, category, desc, url,
-            sizeBytes: selectedFile.size,
-            sizeFormatted: formatBytes(selectedFile.size),
-            source: 'ক্লাউড স্টোরেজ',
-            createdAt: serverTimestamp()
-          });
-          showToast("আপলোড সফল হয়েছে!", "success");
-          uploadProgressBox.style.display = 'none';
-          selectedFileCard.style.display = 'none';
-          startUploadBtn.disabled = false;
-          setTab('library');
-        }
-      );
-    };
-
-    teraboxFetchBtn.onclick = async () => {
-      const url = teraboxUrlInput.value.trim();
-      if (!url) return;
-      teraboxFetchBtn.disabled = true;
-      teraboxResults.innerHTML = '<div style="text-align:center; padding:20px;">খুঁজছে...</div>';
-      try {
-        const res = await fetch('/api/terabox', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url })
-        });
-        const data = await res.json();
-        teraboxFetchBtn.disabled = false;
-        if (data.errno === 0) renderTeraboxResults(data.list);
-        else teraboxResults.innerHTML = `<div style="color:red; text-align:center;">ত্রুটি: ${data.err_msg}</div>`;
-      } catch (err) {
-        teraboxFetchBtn.disabled = false;
-        teraboxResults.innerHTML = 'সার্ভার ত্রুটি';
+      if (items.length === 0) {
+        homeVideoGrid.style.display = 'none';
+        homeVideoGrid.innerHTML = '';
+        homeEmptyState.classList.add('visible');
+        return;
       }
-    };
 
-    function renderTeraboxResults(list) {
-      teraboxResults.innerHTML = '';
-      list.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'terabox-item';
-        div.innerHTML = `
-          <div class="terabox-item-info">
-            <div class="terabox-item-name">${item.server_filename}</div>
-            <div class="terabox-item-meta">${item.formatted_size}</div>
+      homeEmptyState.classList.remove('visible');
+      homeVideoGrid.style.display = 'grid';
+      homeVideoGrid.innerHTML = '';
+      const activeUser = getActiveUser();
+
+      items.forEach((item) => {
+        const allowDel = canDeleteVideo(item, activeUser);
+        const confirming = activeDeleteConfirmId === item.id;
+        const dateLabel = item.createdAtLabel || (getVideoTimestampMs(item) > 0 ? new Date(getVideoTimestampMs(item)).toLocaleDateString('bn-BD') : 'ডেমো');
+        const card = document.createElement('article');
+        card.className = 'home-video-card';
+        card.tabIndex = 0;
+
+        card.innerHTML = `
+          <div class="home-card-thumb">
+            ${item.thumbnail
+              ? `<img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer">`
+              : `<div class="home-card-fallback"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>`}
+            <span class="home-card-duration">${escapeHtml(item.duration || 'ভিডিও')}</span>
           </div>
-          <button class="btn btn-primary btn-sm sync-btn">সিঙ্ক করুন</button>
-        `;
-        div.querySelector('.sync-btn').onclick = () => importTerabox(item);
-        teraboxResults.appendChild(div);
+          <div class="home-card-body">
+            <h3 class="home-card-title">${escapeHtml(item.title)}</h3>
+            <div class="home-card-meta-line">${escapeHtml(item.uploaderName || 'কমিউনিটি')} &middot; ${escapeHtml(item.category || 'অন্যান্য')} &middot; ${escapeHtml(item.sizeFormatted || '')}</div>
+            <div class="home-card-footer">
+              <span>${item.visibility === 'private' ? 'প্রাইভেট' : 'পাবলিক'} &middot; ${escapeHtml(dateLabel)}</span>
+              <div>
+                <button type="button" class="btn-icon-sm home-share-btn" aria-label="শেয়ার লিংক কপি">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+                ${allowDel ? `<button type="button" class="btn-icon-sm delete-btn ${confirming ? 'confirming' : ''}" aria-label="মুছুন">${confirming ? 'নিশ্চিত?' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'}</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+
+        const img = card.querySelector('.home-card-thumb img');
+        if (img) {
+          img.onerror = () => img.replaceWith(Object.assign(document.createElement('div'), {
+            className: 'home-card-fallback',
+            innerHTML: '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+          }));
+        }
+
+        const openPlay = () => { loadVideo(item, true); setView('watch', 'library'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        card.onclick = openPlay;
+        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlay(); } };
+
+        card.querySelector('.home-share-btn').onclick = async (e) => {
+          e.stopPropagation();
+          const url = `${window.location.origin}${window.location.pathname}?v=${encodeURIComponent(item.id)}`;
+          await navigator.clipboard?.writeText(url).catch(() => {});
+          showToast('শেয়ার লিংক কপি হয়েছে!', 'success');
+        };
+
+        const delBtn = card.querySelector('.delete-btn');
+        if (delBtn) {
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (activeDeleteConfirmId !== item.id) {
+              activeDeleteConfirmId = item.id;
+              renderAllVideoViews();
+              setTimeout(() => { if (activeDeleteConfirmId === item.id) { activeDeleteConfirmId = null; renderAllVideoViews(); } }, 3500);
+            } else {
+              activeDeleteConfirmId = null;
+              deleteVideo(item);
+            }
+          };
+        }
+        homeVideoGrid.appendChild(card);
       });
     }
 
-    async function importTerabox(item) {
-      if (!currentUser) return showToast("সিঙ্ক করতে লগইন করুন।", "error");
-      try {
-        await addDoc(collection(firebaseFirestoreInstance, 'videos'), {
-          userId: currentUser.uid,
-          title: item.server_filename,
-          category: 'অন্যান্য',
-          desc: 'Terabox থেকে ইমপোর্ট করা',
-          url: item.stream_url || item.direct_link,
-          sizeBytes: item.size,
-          sizeFormatted: item.formatted_size,
-          source: 'Terabox ক্লাউড',
-          createdAt: serverTimestamp()
-        });
-        showToast("সফলভাবে সিঙ্ক হয়েছে!", "success");
-        setTab('library');
-      } catch (err) {
-        showToast("সিঙ্ক ব্যর্থ হয়েছে।", "error");
-      }
+    function renderPlaylist() {
+      const listEl = $('playlistContainer');
+      listEl.innerHTML = '';
+      $('libraryCount').textContent = String(playlist.length);
+      const activeUser = getActiveUser();
+
+      playlist.forEach((item) => {
+        const allowDel = canDeleteVideo(item, activeUser);
+        const confirming = activeDeleteConfirmId === item.id;
+        const row = document.createElement('div');
+        row.className = `video-item ${currentPlayingVideo?.id === item.id ? 'active' : ''}`;
+        row.innerHTML = `
+          <div class="item-thumb-box">
+            ${item.thumbnail ? `<img src="${escapeHtml(item.thumbnail)}" alt="" referrerpolicy="no-referrer">` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="#60a5fa"><path d="M8 5v14l11-7z"/></svg>`}
+            <span class="item-duration-tag">${escapeHtml(item.duration || 'ভিডিও')}</span>
+          </div>
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            <div class="item-sub">${escapeHtml(item.uploaderName || 'কমিউনিটি')} &middot; ${escapeHtml(item.sizeFormatted || '')}</div>
+          </div>
+          ${allowDel ? `<button type="button" class="btn-icon-sm delete-btn ${confirming ? 'confirming' : ''}" aria-label="মুছুন">${confirming ? 'নিশ্চিত?' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'}</button>` : ''}`;
+
+        row.onclick = () => loadVideo(item, true);
+        const delBtn = row.querySelector('.delete-btn');
+        if (delBtn) {
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (activeDeleteConfirmId !== item.id) {
+              activeDeleteConfirmId = item.id;
+              renderAllVideoViews();
+            } else {
+              activeDeleteConfirmId = null;
+              deleteVideo(item);
+            }
+          };
+        }
+        listEl.appendChild(row);
+      });
     }
-    // --- Player Controls ---
-    playPauseBtn.onclick = () => mainVideo.paused ? mainVideo.play() : mainVideo.pause();
-    mainVideo.onplay = () => { playIcon.style.display='none'; pauseIcon.style.display='block'; };
-    mainVideo.onpause = () => { playIcon.style.display='block'; pauseIcon.style.display='none'; };
-    mainVideo.ontimeupdate = () => {
-      const p = (mainVideo.currentTime / mainVideo.duration) * 100;
-      scrubberProgress.style.width = p + '%';
-      const cur = Math.floor(mainVideo.currentTime);
-      const dur = Math.floor(mainVideo.duration || 0);
-      timeDisplay.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-    };
-    scrubberWrap.onclick = (e) => {
-      const rect = scrubberWrap.getBoundingClientRect();
-      mainVideo.currentTime = ((e.clientX - rect.left) / rect.width) * mainVideo.duration;
-    };
-    volumeRange.oninput = (e) => mainVideo.volume = e.target.value / 100;
-    playbackSpeedSelect.onchange = (e) => mainVideo.playbackRate = parseFloat(e.target.value);
-    fullscreenBtn.onclick = () => cinemaContainer.requestFullscreen ? cinemaContainer.requestFullscreen() : cinemaContainer.webkitRequestFullscreen();
 
-    // Event Bindings
-    loginBtn.onclick = login;
-    logoutBtn.onclick = logout;
-    tabUploadBtn.onclick = () => setTab('upload');
-    tabLibraryBtn.onclick = () => setTab('library');
-    tabTeraboxBtn.onclick = () => setTab('terabox');
-    librarySearchInput.oninput = renderPlaylist;
-    libraryCategoryFilter.onchange = renderPlaylist;
-    openFirebaseModalBtn.onclick = () => firebaseModal.classList.add('open');
-    closeFirebaseModalBtn.onclick = () => firebaseModal.classList.remove('open');
-    saveFirebaseSettingsBtn.onclick = () => {
-      localStorage.setItem('streamvault_firebase_cfg', JSON.stringify({
-        apiKey: cfgApiKeyInput.value.trim(),
-        projectId: cfgProjectIdInput.value.trim(),
-        storageBucket: cfgStorageBucketInput.value.trim(),
-        authDomain: cfgAuthDomainInput.value.trim(),
-        appId: cfgAppIdInput.value.trim()
-      }));
-      window.location.reload();
+    function renderAllVideoViews() {
+      renderHomeGrid();
+      renderPlaylist();
+    }
+
+    // Upload & Metadata Extraction
+    function resetSelectedFile() {
+      selectedFile = null;
+      selectedFileDuration = '';
+      selectedFileThumbnail = '';
+      videoFileInput.value = '';
+      $('selectedFileCard').style.display = 'none';
+      $('sizeErrorBanner').style.display = 'none';
+    }
+
+    function handleIncomingFile(file) {
+      if (!file) return;
+      if (file.size > MAX_FILE_SIZE_BYTES) {
+        resetSelectedFile();
+        $('sizeErrorDetails').textContent = `নির্বাচিত ফাইল (${formatBytes(file.size)}) ১ জিবির চেয়ে বড়।`;
+        $('sizeErrorBanner').style.display = 'flex';
+        return;
+      }
+      $('sizeErrorBanner').style.display = 'none';
+      selectedFile = file;
+      $('selectedFileName').textContent = file.name;
+      $('selectedFileSize').textContent = formatBytes(file.size);
+      $('durationValue').textContent = 'হিসেব হচ্ছে...';
+      $('selectedFileCard').style.display = 'flex';
+      if (!videoTitleInput.value.trim()) videoTitleInput.value = file.name.replace(/\.[^/.]+$/, '');
+
+      const probe = document.createElement('video');
+      probe.preload = 'metadata';
+      probe.muted = true;
+      const objUrl = URL.createObjectURL(file);
+      const cleanup = () => { URL.revokeObjectURL(objUrl); probe.removeAttribute('src'); probe.load(); };
+
+      probe.onloadedmetadata = () => {
+        selectedFileDuration = Number.isFinite(probe.duration) && probe.duration > 0 ? formatTime(probe.duration) : 'ভিডিও';
+        $('durationValue').textContent = selectedFileDuration;
+        try { probe.currentTime = Math.min(1, (probe.duration || 1) * 0.15); } catch { cleanup(); }
+      };
+      probe.onseeked = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 240;
+          c.height = Math.round(((probe.videoHeight || 180) / (probe.videoWidth || 320)) * 240) || 135;
+          c.getContext('2d')?.drawImage(probe, 0, 0, c.width, c.height);
+          const url = c.toDataURL('image/jpeg', 0.65);
+          if (url.length < 95000) selectedFileThumbnail = url;
+        } catch { /* ignore */ } finally { cleanup(); }
+      };
+      probe.onerror = () => { selectedFileDuration = 'ভিডিও'; $('durationValue').textContent = 'প্রস্তুত'; cleanup(); };
+      probe.src = objUrl;
+    }
+
+    const dropzone = $('dropzoneArea');
+    dropzone.onclick = () => videoFileInput.click();
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
+    dropzone.ondragleave = () => dropzone.classList.remove('dragover');
+    dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleIncomingFile(e.dataTransfer?.files?.[0]); };
+    videoFileInput.onchange = (e) => handleIncomingFile(e.target.files?.[0]);
+    $('clearSelectedFileBtn').onclick = resetSelectedFile;
+
+    function uploadToServer(file, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const t0 = Date.now();
+        xhr.open('POST', '/api/upload');
+        xhr.setRequestHeader('Content-Type', file.type || 'video/mp4');
+        xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name || 'video.mp4'));
+        xhr.setRequestHeader('X-File-Size', String(file.size));
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) onProgress((ev.loaded / ev.total) * 100, ev.loaded, ev.total, ev.loaded / Math.max(0.2, (Date.now() - t0) / 1000));
+        };
+        xhr.onload = () => {
+          const data = JSON.parse(xhr.responseText || '{}');
+          if (xhr.status >= 200 && xhr.status < 300 && data.url) resolve(data);
+          else reject(new Error(data.error || 'আপলোড ব্যর্থ হয়েছে।'));
+        };
+        xhr.onerror = () => reject(new Error('নেটওয়ার্ক ত্রুটি।'));
+        xhr.send(file);
+      });
+    }
+
+    async function uploadToFirebaseStorage(file, uid, onProgress) {
+      if (!firebaseStorage || !firebaseUser) throw new Error('Storage unavailable');
+      const pathKey = `videos/${uid}/${Date.now()}_${(file.name || 'video.mp4').replace(/[^a-zA-Z0-9_.\-]/g, '_')}`;
+      const task = uploadBytesResumable(storageRef(firebaseStorage, pathKey), file, { contentType: file.type || 'video/mp4' });
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const t0 = Date.now();
+        const stall = setTimeout(() => {
+          if (!settled && task.snapshot.bytesTransferred === 0) {
+            settled = true; try { task.cancel(); } catch {} reject(new Error('Storage timeout'));
+          }
+        }, 5000);
+        task.on('state_changed',
+          (snap) => {
+            if (snap.bytesTransferred > 0) clearTimeout(stall);
+            const total = snap.totalBytes || file.size || 1;
+            onProgress((snap.bytesTransferred / total) * 100, snap.bytesTransferred, total, snap.bytesTransferred / Math.max(0.2, (Date.now() - t0) / 1000));
+          },
+          (err) => { clearTimeout(stall); if (!settled) { settled = true; reject(err); } },
+          async () => {
+            clearTimeout(stall);
+            if (!settled) {
+              settled = true;
+              try { resolve({ url: await getDownloadURL(task.snapshot.ref), storagePath: pathKey, usedFirebase: true }); }
+              catch (e) { reject(e); }
+            }
+          }
+        );
+      });
+    }
+
+    startUploadBtn.onclick = async () => {
+      const activeUser = getActiveUser();
+      if (!activeUser) return openAuthModal('ভিডিও আপলোড করতে লগইন করুন।');
+      if (!selectedFile) return showToast('প্রথমে একটি ভিডিও ফাইল নির্বাচন করুন।', 'error');
+
+      const title = videoTitleInput.value.trim().slice(0, 200) || selectedFile.name.slice(0, 200);
+      const category = videoCategorySelect.value;
+      const visibility = videoVisibilitySelect.value === 'private' ? 'private' : 'public';
+      const desc = videoDescInput.value.trim().slice(0, 2000);
+      const sizeFormatted = formatBytes(selectedFile.size);
+
+      uploadProgressBox.style.display = 'flex';
+      startUploadBtn.disabled = true;
+
+      const setProg = (pct, loaded, total, speed) => {
+        $('uploadProgressFill').style.width = `${pct.toFixed(1)}%`;
+        $('uploadPercentLabel').textContent = `${Math.round(pct)}%`;
+        $('uploadTransferredStats').textContent = `${formatBytes(loaded)} / ${formatBytes(total)}`;
+        $('uploadSpeedStats').textContent = `${formatBytes(speed)}/s`;
+      };
+
+      try {
+        await ensureFirebaseAuthSession();
+        const uid = firebaseUser?.uid || activeUser.uid;
+        let uploaded = null;
+        if (firebaseStorage && firebaseUser) {
+          try { uploaded = await uploadToFirebaseStorage(selectedFile, uid, setProg); } catch { uploaded = null; }
+        }
+        if (!uploaded) {
+          const s = await uploadToServer(selectedFile, setProg);
+          uploaded = { url: s.url, storagePath: '', usedFirebase: false };
+        }
+
+        const payload = {
+          userId: uid,
+          uploaderName: activeUser.displayName,
+          authProvider: activeUser.authProvider,
+          visibility,
+          title,
+          category,
+          desc,
+          url: uploaded.url,
+          ...(uploaded.storagePath ? { storagePath: uploaded.storagePath } : {}),
+          sizeBytes: selectedFile.size,
+          sizeFormatted,
+          source: uploaded.usedFirebase ? 'Firebase স্টোরেজ' : 'সার্ভার',
+          duration: selectedFileDuration || 'ভিডিও',
+          thumbnail: selectedFileThumbnail || ''
+        };
+
+        let savedId = `vid_${Date.now()}`;
+        if (firebaseDb && firebaseUser) {
+          try {
+            const docRef = await addDoc(collection(firebaseDb, 'videos'), { ...payload, createdAt: serverTimestamp() });
+            savedId = docRef.id;
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'videos');
+          }
+        }
+        if (visibility === 'public') {
+          await fetch('/api/public-videos', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: savedId, ...payload })
+          });
+        }
+
+        await fetchServerPublicVideos();
+        showToast('ভিডিও সফলভাবে হোম পেজে আপলোড হয়েছে!', 'success');
+        uploadProgressBox.style.display = 'none';
+        videoTitleInput.value = '';
+        videoDescInput.value = '';
+        resetSelectedFile();
+        startUploadBtn.disabled = false;
+
+        currentSearchQuery = '';
+        homeSearchInput.value = '';
+        currentCategoryFilter = '';
+        currentSortOrder = 'newest';
+        homeSortSelect.value = 'newest';
+        homeCategoryBar.querySelectorAll('.home-cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === ''));
+        setView('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showToast(err.message || 'আপলোড ব্যর্থ হয়েছে।', 'error');
+        startUploadBtn.disabled = false;
+      }
     };
 
-    initFirebase();
+    // Terabox
+    $('teraboxFetchBtn').onclick = async () => {
+      const url = $('teraboxUrlInput').value.trim();
+      if (!url) return showToast('Terabox লিংক দিন।', 'info');
+      const resBox = $('teraboxResults');
+      resBox.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted);">খোঁজা হচ্ছে...</div>';
+      try {
+        const res = await fetch('/api/terabox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const data = await res.json();
+        if (data.errno !== 0 || !Array.isArray(data.list)) throw new Error(data.err_msg || data.error || 'পাওয়া যায়নি');
+        resBox.innerHTML = '';
+        data.list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'terabox-item';
+          row.innerHTML = `
+            ${item.thumbs?.url1 ? `<img class="terabox-thumb" src="${escapeHtml(item.thumbs.url1)}" alt="" referrerpolicy="no-referrer">` : ''}
+            <div class="terabox-item-text">
+              <div class="terabox-item-name">${escapeHtml(item.server_filename)}</div>
+              <div class="terabox-item-meta">${escapeHtml(item.formatted_size || formatBytes(item.size))}</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm">পাবলিশ</button>`;
+          row.querySelector('button').onclick = async () => {
+            const activeUser = getActiveUser();
+            if (!activeUser) return openAuthModal('পাবলিশ করতে লগইন করুন।');
+            await ensureFirebaseAuthSession();
+            const uid = firebaseUser?.uid || activeUser.uid;
+            const payload = {
+              userId: uid, uploaderName: activeUser.displayName, authProvider: activeUser.authProvider,
+              visibility: 'public', title: String(item.server_filename || 'Terabox Video').slice(0, 200),
+              category: 'অন্যান্য', desc: 'Terabox ভিডিও', url: item.stream_url || item.direct_link,
+              sizeBytes: Number(item.size) || 0, sizeFormatted: item.formatted_size || formatBytes(item.size || 0),
+              source: 'Terabox', duration: 'ভিডিও', thumbnail: item.thumbs?.url1 || ''
+            };
+            let savedId = `tb_${Date.now()}`;
+            if (firebaseDb && firebaseUser) {
+              try { savedId = (await addDoc(collection(firebaseDb, 'videos'), { ...payload, createdAt: serverTimestamp() })).id; }
+              catch (e) { handleFirestoreError(e, OperationType.CREATE, 'videos'); }
+            }
+            await fetch('/api/public-videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: savedId, ...payload }) });
+            await fetchServerPublicVideos();
+            showToast('Terabox ভিডিও হোম পেজে যুক্ত হয়েছে!', 'success');
+            setView('home');
+          };
+          resBox.appendChild(row);
+        });
+      } catch (err) {
+        resBox.innerHTML = `<div style="color:#fda4af; text-align:center; padding:14px; font-size:0.82rem;">${escapeHtml(err.message)}</div>`;
+      }
+    };
+
+    // Auth Modal Events
+    $('loginBtn').onclick = () => openAuthModal();
+    $('closeAuthModalBtn').onclick = () => authModal.classList.remove('open');
+    authModal.onclick = (e) => { if (e.target === authModal) authModal.classList.remove('open'); };
+    $('logoutBtn').onclick = async () => {
+      if (firebaseUser && firebaseAuth) await signOut(firebaseAuth).catch(() => {});
+      customSessionUser = null;
+      localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+      updateAuthUI();
+      showToast('লগআউট করা হয়েছে।', 'info');
+    };
+    $('googleLoginBtn').onclick = async () => {
+      try {
+        const res = await signInWithPopup(firebaseAuth, new GoogleAuthProvider());
+        customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+        authModal.classList.remove('open');
+        showToast(`স্বাগতম, ${res.user.displayName || 'ব্যবহারকারী'}!`, 'success');
+      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+    };
+    $('facebookLoginBtn').onclick = async () => {
+      try {
+        const res = await signInWithPopup(firebaseAuth, new FacebookAuthProvider());
+        customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+        authModal.classList.remove('open');
+        showToast(`স্বাগতম, ${res.user.displayName || 'ব্যবহারকারী'}!`, 'success');
+      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+    };
+    $('telegramQuickLoginBtn').onclick = () => loginWithLocalProfile($('telegramHandleInput').value, 'telegram');
+    $('emailSignInBtn').onclick = async () => {
+      try {
+        await signInWithEmailAndPassword(firebaseAuth, $('emailAuthInput').value.trim(), $('passwordAuthInput').value);
+        customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+        authModal.classList.remove('open');
+        showToast('ইমেইল লগইন সফল!', 'success');
+      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+    };
+    $('emailRegisterBtn').onclick = async () => {
+      try {
+        const email = $('emailAuthInput').value.trim();
+        const cred = await createUserWithEmailAndPassword(firebaseAuth, email, $('passwordAuthInput').value);
+        await updateProfile(cred.user, { displayName: email.split('@')[0] });
+        customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+        authModal.classList.remove('open');
+        showToast('অ্যাকাউন্ট তৈরি ও লগইন সফল!', 'success');
+      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+    };
+    $('guestLoginBtn').onclick = () => loginWithLocalProfile($('guestNameInput').value || 'কমিউনিটি ব্যবহারকারী', 'guest');
+
+    // Search, Filter & Nav Events
+    homeSearchInput.oninput = (e) => { currentSearchQuery = e.target.value; renderHomeGrid(); };
+    homeSearchClear.onclick = () => { currentSearchQuery = ''; homeSearchInput.value = ''; renderHomeGrid(); };
+    homeSortSelect.onchange = (e) => { currentSortOrder = e.target.value || 'newest'; renderHomeGrid(); };
+    homeCategoryBar.onclick = (e) => {
+      const btn = e.target.closest('.home-cat-btn');
+      if (!btn) return;
+      currentCategoryFilter = btn.dataset.category || '';
+      homeCategoryBar.querySelectorAll('.home-cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderHomeGrid();
+    };
+    $('homeResetFilterBtn').onclick = () => {
+      currentSearchQuery = ''; homeSearchInput.value = '';
+      currentCategoryFilter = '';
+      homeCategoryBar.querySelectorAll('.home-cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === ''));
+      renderHomeGrid();
+    };
+
+    $('brandHomeLink').onclick = (e) => { e.preventDefault(); setView('home'); };
+    $('navHomeBtn').onclick = () => setView('home');
+    $('navWatchBtn').onclick = () => setView('watch', 'library');
+    $('navUploadBtn').onclick = () => setView('watch', 'upload');
+    $('navTeraboxBtn').onclick = () => setView('watch', 'terabox');
+    $('quickUploadBtn').onclick = () => setView('watch', 'upload');
+    $('homeEmptyUploadBtn').onclick = () => setView('watch', 'upload');
+    $('backToHomeBtn').onclick = () => setView('home');
+    $('tabUploadBtn').onclick = () => setTab('upload');
+    $('tabTeraboxBtn').onclick = () => setTab('terabox');
+    $('tabLibraryBtn').onclick = () => setTab('library');
+
+    setView('home');
+    initApp();
   </script>
 </body>
 </html>

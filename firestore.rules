@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // --- Entity Validations ---
+    function isValidVideo(data) {
+      return data.keys().hasAll(['userId', 'title', 'url', 'createdAt']) &&
+             data.keys().hasOnly([
+               'userId', 'title', 'category', 'desc', 'url', 'cloudUrl', 
+               'sizeFormatted', 'sizeBytes', 'source', 'duration', 'thumbnail', 'createdAt'
+             ]) &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() <= 200 &&
+             (data.get('category', '') is string && data.get('category', '').size() <= 100) &&
+             (data.get('desc', '') is string && data.get('desc', '').size() <= 2000) &&
+             data.url is string && data.url.size() <= 1000 &&
+             data.createdAt == request.time;
+    }
+
+    // --- Video Collection Rules ---
+    match /videos/{videoId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn() && isValidId(videoId) && isValidVideo(incoming());
+      
+      allow update: if isSignedIn() && 
+                      isOwner(existing().userId) && 
+                      isValidVideo(incoming()) &&
+                      incoming().userId == existing().userId &&
+                      incoming().createdAt == existing().createdAt &&
+                      // Action: Edit metadata
+                      incoming().diff(existing()).affectedKeys().hasOnly([
+                        'title', 'category', 'desc', 'thumbnail', 'duration'
+                      ]);
+                      
+      allow delete: if isSignedIn() && isOwner(existing().userId);
+    }
+  }
+}

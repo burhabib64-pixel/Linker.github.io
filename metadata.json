@@ -1,0 +1,6 @@
+{
+  "name": "StreamVault - Single-File Video Player & Firebase Uploader",
+  "description": "একটি সিঙ্গেল-পেজ ভিডিও আপলোডার ও প্লেয়ার ওয়েব অ্যাপ্লিকেশন যেখানে ১ জিবি পর্যন্ত ভিডিও ফাইল আপলোড এবং সরাসরি ফায়ারবেস কনফিগারেশন যুক্ত রয়েছে।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

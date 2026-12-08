@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "Video": {
+      "title": "Video Metadata",
+      "description": "Metadata for uploaded or imported videos.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the owner." },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "desc": { "type": "string", "maxLength": 2000 },
+        "url": { "type": "string", "format": "uri" },
+        "cloudUrl": { "type": "string", "format": "uri" },
+        "sizeFormatted": { "type": "string", "maxLength": 50 },
+        "sizeBytes": { "type": "integer" },
+        "source": { "type": "string", "maxLength": 50 },
+        "duration": { "type": "string", "maxLength": 20 },
+        "thumbnail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "url", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/videos/{videoId}": {
+      "schema": "Video",
+      "description": "Global video metadata collection."
+    }
+  }
+}

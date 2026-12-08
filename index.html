@@ -12,44 +12,61 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #0f1624;
-      --card: rgba(17, 24, 39, 0.9);
-      --input: #0b1220;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.2);
+      --bg-main: #090d16;
+      --bg-surface: #0f1624;
+      --bg-card: rgba(17, 24, 39, 0.88);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      --bg-input: #0b1220;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --primary: #3b82f6;
-      --primary-grad: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
+      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
-    input, textarea, select, button { font-family: inherit; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input, textarea, select, button {
+      font-family: inherit;
+    }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
     }
 
-    /* Header: 3-Zone Single-Row */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #25334d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+    /* Header (3-Zone Single-Row) */
     header {
-      background: rgba(9, 13, 22, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -57,113 +74,163 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       flex-shrink: 0;
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
     }
 
     .logo-badge {
-      width: 32px;
-      height: 32px;
-      background: var(--primary-grad);
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      background: var(--primary-gradient);
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .logo-badge svg { width: 17px; height: 17px; fill: #fff; }
-    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+    .logo-badge svg { width: 18px; height: 18px; fill: #ffffff; }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--text-main);
+    }
+
     .brand-title span { color: #60a5fa; }
 
     .top-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       flex: 1;
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
     }
+
     .top-nav::-webkit-scrollbar { display: none; }
 
     .nav-link-btn {
-      background: none;
+      background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 5px 2px;
+      padding: 6px 2px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .nav-link-btn:hover { color: var(--text); }
-    .nav-link-btn.active { color: #fff; border-bottom-color: var(--primary); }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-link-btn:hover { color: var(--text-main); }
+    .nav-link-btn.active { color: #ffffff; border-bottom-color: var(--primary); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
     .auth-user-pill {
       display: none;
       align-items: center;
       gap: 8px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 4px 6px 4px 9px;
-      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      padding: 4px 6px 4px 10px;
+      border-radius: 10px;
     }
+
     .auth-user-pill.visible { display: flex; }
 
     .user-avatar-wrap {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       overflow: hidden;
       background: #1e293b;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #93c5fd;
-      flex-shrink: 0;
     }
+
     .user-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .user-meta-mini { display: flex; flex-direction: column; line-height: 1.1; max-width: 110px; }
-    .user-name-text { font-size: 0.78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-provider-text { font-size: 0.66rem; color: #60a5fa; text-transform: capitalize; }
+
+    .user-meta-mini {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      max-width: 115px;
+    }
+
+    .user-name-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-provider-text {
+      font-size: 0.68rem;
+      color: #60a5fa;
+      text-transform: capitalize;
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: var(--r-sm);
-      font-size: 0.84rem;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       text-decoration: none;
       white-space: nowrap;
-      transition: opacity 0.15s, background 0.15s;
     }
+
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--primary-grad); color: #fff; }
+    .btn-primary { background: var(--primary-gradient); color: #ffffff; }
     .btn-primary:hover:not(:disabled) { opacity: 0.92; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
-    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
-    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
 
     /* Views */
     .app-view { display: none; flex: 1; width: 100%; }
@@ -171,26 +238,312 @@
 
     /* Home Page */
     .home-container {
-      max-width: 1440px;
+      max-width: 1480px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 24px 36px;
+      padding: 22px 24px 40px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .home-toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 16px 18px;
+    .home-hero-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .home-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .home-title-block h1 {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .home-title-block p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .home-count-stat {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .home-count-stat strong { color: var(--text-main); font-weight: 700; }
+
+    .home-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 230px;
+      display: flex;
+      align-items: center;
+    }
+
+    .home-search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 40px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .home-search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .home-search-icon {
+      position: absolute;
+      left: 14px;
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .home-search-clear {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-search-clear:hover { color: #fff; background: rgba(255, 255, 255, 0.16); }
+
+    .home-sort-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      min-width: 155px;
+    }
+
+    .home-category-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .home-category-bar::-webkit-scrollbar { display: none; }
+
+    .home-cat-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-cat-btn:hover { background: rgba(255, 255, 255, 0.09); color: var(--text-main); }
+    .home-cat-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 20px;
+    }
+
+    .home-video-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+    }
+
+    .home-video-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .home-card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0b1220 0%, #172554 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .home-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .home-card-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #93c5fd;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .home-card-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.18s ease;
+    }
+
+    .home-video-card:hover .home-card-play-overlay { opacity: 1; }
+
+    .home-card-play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-card-play-circle svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
+
+    .home-card-duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(9, 13, 22, 0.88);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .home-card-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .home-card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    .home-card-meta-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-card-actions { display: flex; align-items: center; gap: 4px; }
+
+    .home-empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
 
-    .home-toolbar-top {
+    .home-empty-state.visible { display: flex; }
+    .home-empty-state p { font-size: 0.88rem; color: var(--text-muted); max-width: 440px; }
+
+    .skeleton-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; }
+    .skeleton-thumb { aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.05); }
+    .skeleton-lines { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .skeleton-line { height: 13px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); }
+
+    /* Watch & Upload Studio */
+    .studio-top-bar {
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 24px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -198,210 +551,41 @@
       flex-wrap: wrap;
     }
 
-    .home-toolbar-top h1 {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      font-size: clamp(1.2rem, 2vw, 1.55rem);
-      font-weight: 700;
-      text-wrap: balance;
-    }
-
-    .home-count-stat { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .home-count-stat strong { color: var(--text); }
-
-    .home-search-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .home-search-box { position: relative; flex: 1; min-width: 220px; display: flex; align-items: center; }
-
-    .home-search-input {
-      width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-md);
-      padding: 10px 38px;
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-    }
-    .home-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25); }
-    .home-search-icon { position: absolute; left: 13px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
-
-    .home-search-clear {
-      position: absolute;
-      right: 9px;
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      border: none;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .home-sort-select {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 0.84rem;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .home-category-bar { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-    .home-category-bar::-webkit-scrollbar { display: none; }
-
-    .home-cat-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .home-cat-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
-    .home-cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-
-    .home-video-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s;
-    }
-    .home-video-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-
-    .home-card-thumb {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0b1220 0%, #172554 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .home-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .home-card-fallback { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #93c5fd; }
-
-    .home-card-duration {
-      position: absolute;
-      bottom: 7px;
-      right: 7px;
-      background: rgba(9, 13, 22, 0.88);
-      color: #f8fafc;
-      font-size: 0.7rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .home-card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .home-card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      overflow-wrap: anywhere;
-    }
-    .home-card-meta-line {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .home-card-footer {
-      margin-top: auto;
-      padding-top: 7px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--dim);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .home-empty-state {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 40px 20px;
-      text-align: center;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .home-empty-state.visible { display: flex; }
-    .home-empty-state p { font-size: 0.86rem; color: var(--muted); max-width: 420px; }
-
-    .skeleton-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
-    .skeleton-thumb { aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.05); }
-    .skeleton-lines { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
-    .skeleton-line { height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); }
-
-    /* Watch & Upload Studio */
-    .studio-top-bar {
-      max-width: 1480px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px 24px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
     .app-main {
       flex: 1;
-      max-width: 1480px;
+      max-width: 1520px;
       width: 100%;
       margin: 0 auto;
-      padding: 14px 24px 28px;
+      padding: 16px 24px 32px;
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: 20px;
+      gap: 22px;
       align-items: start;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      backdrop-filter: blur(12px);
     }
 
-    .player-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .player-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
     .cinema-box {
       position: relative;
       background: #000;
-      border-radius: var(--r-lg);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
       aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .cinema-box video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 
     .big-play-btn {
@@ -409,209 +593,244 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       background: rgba(59, 130, 246, 0.92);
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 8;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
     }
+
+    .big-play-btn:hover { transform: translate(-50%, -50%) scale(1.07); background: #2563eb; }
     .big-play-btn.hidden { opacity: 0; pointer-events: none; }
-    .big-play-btn svg { width: 28px; height: 28px; fill: currentColor; margin-left: 3px; }
+    .big-play-btn svg { width: 30px; height: 30px; fill: currentColor; margin-left: 3px; }
 
     .video-overlay-controls {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
-      padding: 16px 14px 10px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+      padding: 18px 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       opacity: 0;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s ease;
       z-index: 10;
     }
+
     .cinema-box:hover .video-overlay-controls,
     .cinema-box:focus-within .video-overlay-controls,
     .video-overlay-controls.visible { opacity: 1; }
 
     .scrubber-wrap { position: relative; width: 100%; height: 6px; background: rgba(255, 255, 255, 0.22); border-radius: 4px; cursor: pointer; }
-    .scrubber-buffer { position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, 0.3); border-radius: 4px; width: 0%; pointer-events: none; }
-    .scrubber-progress { position: absolute; inset: 0 auto 0 0; background: var(--primary-grad); border-radius: 4px; width: 0%; pointer-events: none; }
+    .scrubber-buffer { position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, 0.32); border-radius: 4px; width: 0%; pointer-events: none; }
+    .scrubber-progress { position: absolute; inset: 0 auto 0 0; background: var(--primary-gradient); border-radius: 4px; width: 0%; pointer-events: none; }
+
     .scrubber-tooltip {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.95);
       color: #fff;
-      padding: 2px 6px;
-      font-size: 0.7rem;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       pointer-events: none;
       display: none;
+      white-space: nowrap;
     }
 
-    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .controls-group { display: flex; align-items: center; gap: 6px; }
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+
     .ctrl-btn {
-      background: none;
+      background: transparent;
       border: none;
-      color: #fff;
+      color: #ffffff;
       cursor: pointer;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.15s;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .ctrl-btn svg { width: 18px; height: 18px; fill: currentColor; }
-    .time-readout { font-size: 0.76rem; font-variant-numeric: tabular-nums; color: #e2e8f0; white-space: nowrap; }
-    .volume-slider-wrap { display: flex; align-items: center; gap: 5px; }
-    .volume-range { width: 64px; height: 4px; accent-color: #60a5fa; cursor: pointer; }
-    .speed-select { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; padding: 3px 5px; font-size: 0.72rem; }
+
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .ctrl-btn svg { width: 19px; height: 19px; fill: currentColor; }
+
+    .time-readout { font-size: 0.78rem; font-variant-numeric: tabular-nums; color: #e2e8f0; white-space: nowrap; }
+    .volume-slider-wrap { display: flex; align-items: center; gap: 6px; }
+    .volume-range { width: 68px; height: 4px; accent-color: #60a5fa; cursor: pointer; }
+    .speed-select { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px; padding: 3px 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; outline: none; }
     .speed-select option { background: #1e293b; color: #fff; }
 
-    .video-meta-card { display: flex; flex-direction: column; gap: 10px; }
-    .meta-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .meta-title { font-size: 1.18rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .video-meta-card { display: flex; flex-direction: column; gap: 12px; }
+    .meta-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .meta-title { font-size: 1.24rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
     .meta-action-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .meta-sub-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .meta-sub-row strong { color: var(--text); }
-    .meta-desc { font-size: 0.86rem; line-height: 1.5; color: var(--muted); white-space: pre-wrap; }
+    .meta-sub-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .meta-sub-row strong { color: var(--text-main); font-weight: 600; }
+    .meta-desc { font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); white-space: pre-wrap; }
 
     /* Sidebar Tabs */
-    .sidebar-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .sidebar-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .tabs-header {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.75);
       padding: 4px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
     }
+
     .tab-btn {
-      padding: 9px 6px;
+      padding: 10px 8px;
       background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.81rem;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .tab-btn.active { background: rgba(30, 41, 59, 0.95); color: #fff; }
-    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active { background: var(--bg-card-hover); color: #ffffff; border-color: rgba(255, 255, 255, 0.14); }
+    .tab-pane { display: none; flex-direction: column; gap: 15px; }
     .tab-pane.active { display: flex; }
 
     .dropzone {
       border: 2px dashed rgba(59, 130, 246, 0.35);
-      border-radius: var(--r-md);
-      padding: 22px 16px;
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
       text-align: center;
       background: rgba(15, 23, 42, 0.45);
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: rgba(59, 130, 246, 0.08); }
-    .dropzone h3 { font-size: 0.96rem; font-weight: 600; }
-    .dropzone p { font-size: 0.76rem; color: var(--muted); }
-    .size-limit-note { font-size: 0.72rem; color: #fbbf24; font-weight: 600; }
+
+    .dropzone:hover, .dropzone.dragover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.08); }
+    .dropzone-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(59, 130, 246, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; }
+    .dropzone-icon svg { width: 22px; height: 22px; }
+    .dropzone h3 { font-size: 0.98rem; font-weight: 600; }
+    .dropzone p { font-size: 0.78rem; color: var(--text-muted); }
+    .size-limit-note { font-size: 0.74rem; color: #fbbf24; font-weight: 600; }
 
     .selected-file-card {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
+
+    .file-details { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .file-icon { width: 36px; height: 36px; border-radius: 9px; background: rgba(59, 130, 246, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .file-texts { min-width: 0; flex: 1; }
-    .file-texts .name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .file-texts .size { font-size: 0.73rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .duration-note { font-size: 0.72rem; color: #34d399; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .file-texts .name { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-texts .size { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .duration-note { font-size: 0.73rem; color: #34d399; margin-top: 3px; font-variant-numeric: tabular-nums; }
 
     .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-label { font-size: 0.78rem; font-weight: 600; color: #cbd5e1; }
+    .form-label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     .form-input, .form-textarea, .form-select {
       width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 9px 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
       color: #fff;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--primary); }
-    .form-textarea { resize: vertical; min-height: 58px; }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .form-textarea { resize: vertical; min-height: 64px; }
 
     .alert-error {
       background: rgba(244, 63, 94, 0.14);
       border: 1px solid rgba(244, 63, 94, 0.38);
       color: #fda4af;
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      font-size: 0.8rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
       display: none;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .upload-progress-card {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: var(--r-md);
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 14px;
       display: none;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
-    .progress-header, .progress-stats { display: flex; justify-content: space-between; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
-    .progress-stats { color: var(--muted); font-size: 0.72rem; }
-    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--primary-grad); width: 0%; transition: width 0.15s; }
+
+    .progress-header { display: flex; justify-content: space-between; font-size: 0.82rem; }
+    .progress-track { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary-gradient); width: 0%; transition: width 0.15s ease; }
+    .progress-stats { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
     .terabox-input-group { display: flex; gap: 8px; }
-    .terabox-results, .playlist-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
+    .terabox-results, .playlist-list { display: flex; flex-direction: column; gap: 9px; max-height: 460px; overflow-y: auto; }
 
     .terabox-item, .video-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 11px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
       min-width: 0;
     }
-    .video-item { cursor: pointer; }
-    .video-item:hover { background: rgba(255, 255, 255, 0.06); }
-    .video-item.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); }
+
+    .video-item { cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .video-item:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.2); }
+    .video-item.active { border-color: #3b82f6; background: rgba(59, 130, 246, 0.12); }
 
     .item-thumb-box {
-      width: 78px;
-      height: 46px;
+      width: 82px;
+      height: 50px;
       background: #0b1220;
       border-radius: 6px;
       overflow: hidden;
@@ -620,28 +839,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
+
     .item-thumb-box img, .terabox-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .terabox-thumb { width: 52px; height: 36px; border-radius: 5px; flex-shrink: 0; }
+    .terabox-thumb { width: 54px; height: 38px; border-radius: 5px; flex-shrink: 0; }
+
     .item-duration-tag {
       position: absolute;
       bottom: 2px;
       right: 2px;
       background: rgba(0, 0, 0, 0.8);
       color: #fff;
-      font-size: 0.62rem;
+      font-size: 0.65rem;
+      font-variant-numeric: tabular-nums;
       padding: 1px 4px;
       border-radius: 3px;
     }
 
     .item-info, .terabox-item-text { flex: 1; min-width: 0; }
-    .item-title, .terabox-item-name { font-size: 0.83rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .item-sub, .terabox-item-meta { font-size: 0.71rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-title, .terabox-item-name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sub, .terabox-item-meta { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .btn-icon-sm {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--dim);
+      color: var(--text-dim);
       padding: 5px;
       border-radius: 6px;
       cursor: pointer;
@@ -650,90 +873,110 @@
       justify-content: center;
       font-size: 0.72rem;
     }
+
     .btn-icon-sm:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-    .btn-icon-sm.confirming { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; padding: 3px 7px; font-weight: 600; }
+    .btn-icon-sm.delete-btn:hover { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    .btn-icon-sm.confirming { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; padding: 4px 7px; font-weight: 600; }
     .btn-icon-sm svg { width: 15px; height: 15px; }
 
-    /* Modal */
+    /* Auth Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
       padding: 16px;
     }
+
     .modal-backdrop.open { display: flex; }
-    .modal-window { background: #111827; border: 1px solid var(--border); border-radius: var(--r-lg); width: 100%; max-width: 520px; overflow: hidden; }
-    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-    .modal-header h2 { font-size: 1.02rem; font-weight: 700; }
-    .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.4rem; line-height: 1; }
-    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 78vh; overflow-y: auto; }
+    .modal-window { background: #111827; border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 100%; max-width: 540px; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75); overflow: hidden; }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h2 { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .modal-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.4rem; line-height: 1; padding: 2px 6px; }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 78vh; overflow-y: auto; }
 
     .auth-provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .provider-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border);
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
       background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 0.84rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
+    .provider-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-strong); }
     .provider-btn.facebook { background: rgba(24, 119, 242, 0.16); border-color: rgba(24, 119, 242, 0.35); color: #93c5fd; }
 
-    .auth-section-box {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .auth-section-title { font-size: 0.81rem; font-weight: 700; color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; }
-
-    .auth-feedback { display: none; padding: 9px 11px; border-radius: var(--r-sm); font-size: 0.79rem; line-height: 1.45; }
+    .auth-section-box { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .auth-section-title { font-size: 0.83rem; font-weight: 700; color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; }
+    .auth-feedback { display: none; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; line-height: 1.45; }
     .auth-feedback.error { display: block; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; }
     .auth-feedback.info { display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; }
 
     /* Toast */
-    .toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: min(340px, calc(100vw - 32px)); }
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: min(360px, calc(100vw - 32px)); }
     .toast {
       pointer-events: auto;
       background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 10px 13px;
+      padding: 11px 14px;
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      animation: toastSlideIn 0.2s ease forwards;
     }
-    .toast.success { border-color: rgba(16, 185, 129, 0.5); }
-    .toast.error { border-color: rgba(244, 63, 94, 0.5); }
+    .toast.success { border-color: rgba(16, 185, 129, 0.45); }
+    .toast.error { border-color: rgba(244, 63, 94, 0.45); }
+    .toast.info { border-color: rgba(59, 130, 246, 0.45); }
 
-    @media (max-width: 1024px) {
-      .app-main { grid-template-columns: 1fr; padding: 14px 16px 24px; }
-      .home-container { padding: 16px; }
-      .studio-top-bar { padding: 12px 16px 0; }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1080px) {
+      .app-main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .studio-top-bar { padding: 14px 16px 0; }
+      .home-container { padding: 16px 16px 32px; }
+    }
+
+    @media (max-width: 860px) {
+      header { padding: 10px 14px; gap: 10px; }
+      .top-nav { gap: 12px; }
+      .nav-link-btn { font-size: 0.82rem; }
+      #quickUploadBtn { display: none; }
     }
 
     @media (max-width: 640px) {
-      header { padding: 8px 12px; gap: 10px; }
-      .brand-title { font-size: 0.96rem; }
-      .top-nav { gap: 12px; }
-      .nav-link-btn { font-size: 0.8rem; }
-      #quickUploadBtn { display: none; }
+      header { padding: 8px 12px; gap: 8px; }
+      .brand-title { font-size: 0.98rem; }
+      .logo-badge { width: 30px; height: 30px; }
+      .top-nav { gap: 10px; }
+      .nav-link-btn { font-size: 0.78rem; padding: 4px 2px; }
+      .home-hero-toolbar { padding: 14px; }
       .home-sort-select, .form-row-2, .auth-provider-grid { grid-template-columns: 1fr; width: 100%; }
       .volume-slider-wrap { display: none; }
     }
@@ -753,7 +996,7 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Header (3-Zone Top Bar) -->
   <header>
     <a class="brand-wrap" id="brandHomeLink" href="#home">
       <div class="logo-badge" aria-hidden="true">
@@ -770,7 +1013,11 @@
     </nav>
 
     <div class="header-actions">
-      <button class="btn btn-secondary btn-sm" id="loginBtn" type="button">লগইন</button>
+      <button class="btn btn-secondary btn-sm" id="loginBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/></svg>
+        লগইন
+      </button>
+
       <div id="userInfo" class="auth-user-pill">
         <div class="user-avatar-wrap">
           <img id="userPhoto" alt="" style="display:none;">
@@ -785,18 +1032,24 @@
         </button>
       </div>
 
-      <button class="btn btn-primary btn-sm" id="quickUploadBtn" type="button">ভিডিও আপলোড</button>
+      <button class="btn btn-primary btn-sm" id="quickUploadBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        ভিডিও আপলোড
+      </button>
     </div>
   </header>
 
-  <!-- Primary Home Feed -->
+  <!-- Primary Home View -->
   <section class="app-view active" id="homeView" aria-label="হোম ফিড">
     <div class="home-container">
-      <div class="home-toolbar">
-        <div class="home-toolbar-top">
-          <h1>কমিউনিটি ভিডিও হোম</h1>
+      <div class="home-hero-toolbar">
+        <div class="home-hero-top">
+          <div class="home-title-block">
+            <h1>কমিউনিটি ভিডিও হোম</h1>
+            <p>সবার আপলোড করা ভিডিও সর্বপ্রথম এখানে দেখা যায় — Firebase ক্লাউডে সংরক্ষিত।</p>
+          </div>
           <div class="home-count-stat">
-            মোট <strong id="homeTotalCount">0</strong> টি ভিডিও · <span id="homeFirebaseSyncLabel">সংযুক্ত হচ্ছে...</span>
+            মোট <strong id="homeTotalCount">0</strong> টি ভিডিও &middot; <span id="homeFirebaseSyncLabel">লোড হচ্ছে...</span>
           </div>
         </div>
 
@@ -810,7 +1063,7 @@
           <select class="home-sort-select" id="homeSortSelect" aria-label="সাজানোর ক্রম">
             <option value="newest" selected>সর্বশেষ আপলোড আগে</option>
             <option value="oldest">পুরোনো থেকে নতুন</option>
-            <option value="largest">বড় ফাইল আগে</option>
+            <option value="largest">ফাইল সাইজ (বড় আগে)</option>
           </select>
         </div>
 
@@ -818,16 +1071,17 @@
       </div>
 
       <div class="home-grid" id="homeSkeletonGrid" aria-hidden="true">
-        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:76%"></div><div class="skeleton-line" style="width:48%"></div></div></div>
-        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:82%"></div><div class="skeleton-line" style="width:44%"></div></div></div>
-        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:55%"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:78%"></div><div class="skeleton-line" style="width:52%"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:84%"></div><div class="skeleton-line" style="width:45%"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-lines"><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:58%"></div></div></div>
       </div>
 
       <div class="home-grid" id="homeVideoGrid" style="display:none;"></div>
 
       <div class="home-empty-state" id="homeEmptyState">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <h3>কোনো ভিডিও পাওয়া যায়নি</h3>
-        <p>আপনার অনুসন্ধানের সাথে মিলছে এমন কোনো ভিডিও নেই। ফিল্টার রিসেট করুন অথবা নতুন ভিডিও আপলোড করুন।</p>
+        <p>আপনার অনুসন্ধান বা ক্যাটাগরিতে কোনো ভিডিও পাওয়া যায়নি। সব ভিডিও দেখতে ফিল্টার রিসেট করুন অথবা নতুন ভিডিও আপলোড করুন।</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
           <button type="button" class="btn btn-secondary btn-sm" id="homeResetFilterBtn">সব ভিডিও দেখুন</button>
           <button type="button" class="btn btn-primary btn-sm" id="homeEmptyUploadBtn">ভিডিও আপলোড</button>
@@ -840,20 +1094,20 @@
   <div class="app-view" id="studioView">
     <div class="studio-top-bar">
       <button type="button" class="btn btn-secondary btn-sm" id="backToHomeBtn">
-        &larr; হোম পেজে ফিরুন
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        হোম পেজে ফিরুন
       </button>
-      <span id="studioBreadcrumbText" style="font-size:0.8rem; color:var(--muted);">হোম / ভিডিও প্লেয়ার</span>
+      <span id="studioBreadcrumbText" style="font-size:0.82rem; color:var(--text-muted);">হোম / ভিডিও প্লেয়ার</span>
     </div>
 
     <main class="app-main">
-      <!-- Left: Cinema Player & Info -->
       <section class="player-section">
-        <div class="cinema-box" id="cinemaContainer" tabindex="0">
+        <div class="cinema-box" id="cinemaContainer" tabindex="0" aria-label="ভিডিও প্লেয়ার স্ক্রিন">
           <video id="mainVideo" playsinline preload="metadata">
             <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
           </video>
 
-          <button class="big-play-btn" id="bigPlayBtn" type="button" aria-label="ভিডিও চালু করুন">
+          <button class="big-play-btn" id="bigPlayBtn" type="button" aria-label="ভিডিও চালু করতে ক্লিক করুন">
             <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
 
@@ -881,22 +1135,24 @@
 
               <div class="controls-group">
                 <div class="volume-slider-wrap">
-                  <button class="ctrl-btn" id="muteToggleBtn" type="button" aria-label="মিউট">
-                    <svg id="volHighIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                  <button class="ctrl-btn" id="muteToggleBtn" type="button" aria-label="মিউট করুন (M)">
+                    <svg id="volHighIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                     <svg id="volMuteIcon" style="display:none" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                   </button>
-                  <input type="range" class="volume-range" id="volumeRange" min="0" max="1" step="0.05" value="1" aria-label="ভলিউম">
+                  <input type="range" class="volume-range" id="volumeRange" min="0" max="1" step="0.05" value="1" aria-label="সাউন্ড ভলিউম">
                 </div>
-                <select class="speed-select" id="playbackSpeedSelect" aria-label="গতি">
+                <select class="speed-select" id="playbackSpeedSelect" aria-label="প্লেব্যাক স্পিড">
                   <option value="0.5">0.5x</option>
+                  <option value="0.75">0.75x</option>
                   <option value="1" selected>1.0x</option>
+                  <option value="1.25">1.25x</option>
                   <option value="1.5">1.5x</option>
                   <option value="2">2.0x</option>
                 </select>
-                <button class="ctrl-btn" id="pipBtn" type="button" aria-label="PiP">
+                <button class="ctrl-btn" id="pipBtn" type="button" title="পিকচার-ইন-পিকচার" aria-label="PiP">
                   <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
                 </button>
-                <button class="ctrl-btn" id="fullscreenBtn" type="button" aria-label="ফুলস্ক্রিন">
+                <button class="ctrl-btn" id="fullscreenBtn" type="button" title="ফুলস্ক্রিন (F)" aria-label="ফুলস্ক্রিন">
                   <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
                 </button>
               </div>
@@ -906,10 +1162,16 @@
 
         <div class="card video-meta-card">
           <div class="meta-header-row">
-            <h2 class="meta-title" id="currentVideoTitle">Big Buck Bunny</h2>
+            <h2 class="meta-title" id="currentVideoTitle">Big Buck Bunny (ডেমো ভিডিও)</h2>
             <div class="meta-action-btns">
-              <button class="btn btn-secondary btn-sm" id="copyShareLinkBtn" type="button">শেয়ার লিংক</button>
-              <a class="btn btn-secondary btn-sm" id="downloadCurrentBtn" href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" download target="_blank" rel="noopener">ডাউনলোড</a>
+              <button class="btn btn-secondary btn-sm" id="copyShareLinkBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                শেয়ার লিংক
+              </button>
+              <a class="btn btn-secondary btn-sm" id="downloadCurrentBtn" href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" download="video.mp4" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                ডাউনলোড
+              </a>
             </div>
           </div>
 
@@ -920,7 +1182,7 @@
             <span>&middot;</span>
             <strong id="currentSizeBadge">158.40 MB</strong>
             <span>&middot;</span>
-            <strong id="currentFormatBadge">অন্যান্য</strong>
+            <strong id="currentFormatBadge">বিনোদন ও ফিল্ম</strong>
             <span>&middot;</span>
             <span id="currentSourceBadge">সিডিএন</span>
           </div>
@@ -929,20 +1191,31 @@
         </div>
       </section>
 
-      <!-- Right: Studio Sidebar -->
       <section class="sidebar-section">
         <div class="tabs-header" role="tablist">
-          <button class="tab-btn active" id="tabUploadBtn" type="button" role="tab" aria-selected="true">আপলোড</button>
-          <button class="tab-btn" id="tabTeraboxBtn" type="button" role="tab" aria-selected="false">Terabox</button>
-          <button class="tab-btn" id="tabLibraryBtn" type="button" role="tab" aria-selected="false">লাইব্রেরি (<span id="libraryCount">1</span>)</button>
+          <button class="tab-btn active" id="tabUploadBtn" type="button" role="tab" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            আপলোড
+          </button>
+          <button class="tab-btn" id="tabTeraboxBtn" type="button" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Terabox
+          </button>
+          <button class="tab-btn" id="tabLibraryBtn" type="button" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            লাইব্রেরি (<span id="libraryCount">1</span>)
+          </button>
         </div>
 
         <!-- Upload Tab -->
         <div class="card tab-pane active" id="uploadTabContent">
-          <div class="dropzone" id="dropzoneArea" role="button" tabindex="0">
+          <div class="dropzone" id="dropzoneArea" role="button" tabindex="0" aria-label="ভিডিও ফাইল ড্রপ করুন বা ব্রাউজ করুন">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            </div>
             <h3>ভিডিও ফাইল এখানে টেনে আনুন বা ক্লিক করুন</h3>
             <p>MP4, WebM, MOV, MKV সমর্থিত</p>
-            <span class="size-limit-note">সর্বোচ্চ ১ জিবি (1024 MB)</span>
+            <span class="size-limit-note">সর্বোচ্চ ফাইল সাইজ: ১ জিবি (1024 MB)</span>
             <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska,video/*" style="display:none;">
           </div>
 
@@ -952,12 +1225,17 @@
           </div>
 
           <div class="selected-file-card" id="selectedFileCard">
-            <div class="file-texts">
-              <div class="name" id="selectedFileName">video.mp4</div>
-              <div class="size" id="selectedFileSize">0 MB</div>
-              <div class="duration-note">সময়কাল: <span id="durationValue">হিসেব হচ্ছে...</span></div>
+            <div class="file-details">
+              <div class="file-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
+              </div>
+              <div class="file-texts">
+                <div class="name" id="selectedFileName">video.mp4</div>
+                <div class="size" id="selectedFileSize">0 MB</div>
+                <div class="duration-note">সময়কাল: <span id="durationValue">হিসেব হচ্ছে...</span></div>
+              </div>
             </div>
-            <button class="btn-icon-sm" id="clearSelectedFileBtn" type="button" aria-label="বাতিল">&times;</button>
+            <button class="btn-icon-sm" id="clearSelectedFileBtn" type="button" title="বাতিল" aria-label="নির্বাচিত ফাইল বাতিল করুন">&times;</button>
           </div>
 
           <div class="form-group">
@@ -971,7 +1249,7 @@
               <select class="form-select" id="videoCategorySelect"></select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="videoVisibilitySelect">দৃশ্যমানতা</label>
+              <label class="form-label" for="videoVisibilitySelect">কে দেখতে পারবে?</label>
               <select class="form-select" id="videoVisibilitySelect">
                 <option value="public" selected>সবার জন্য (পাবলিক)</option>
                 <option value="private">শুধু আমার জন্য (প্রাইভেট)</option>
@@ -981,7 +1259,7 @@
 
           <div class="form-group">
             <label class="form-label" for="videoDescInput">বিবরণ</label>
-            <textarea class="form-textarea" id="videoDescInput" maxlength="2000" placeholder="ভিডিও সম্পর্কে সংক্ষিপ্ত তথ্য..."></textarea>
+            <textarea class="form-textarea" id="videoDescInput" maxlength="2000" placeholder="এই ভিডিও সম্পর্কে কিছু লিখুন..."></textarea>
           </div>
 
           <div class="upload-progress-card" id="uploadProgressBox">
@@ -996,7 +1274,10 @@
             </div>
           </div>
 
-          <button class="btn btn-primary" id="startUploadBtn" type="button" style="width:100%;">পাবলিশ ও আপলোড করুন</button>
+          <button class="btn btn-primary" id="startUploadBtn" type="button" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            পাবলিশ ও আপলোড করুন
+          </button>
         </div>
 
         <!-- Terabox Tab -->
@@ -1009,7 +1290,7 @@
             </div>
           </div>
           <div class="terabox-results" id="teraboxResults">
-            <div style="text-align:center; padding:20px; color:var(--dim); font-size:0.82rem;">Terabox লিংক দিয়ে "খুঁজুন" চাপুন।</div>
+            <div style="text-align:center; padding:24px 14px; color:var(--text-dim); font-size:0.84rem;">Terabox লিংক দিয়ে "খুঁজুন" চাপুন।</div>
           </div>
         </div>
 
@@ -1025,46 +1306,53 @@
   <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-window">
       <div class="modal-header">
-        <h2 id="authModalTitle">লগইন মাধ্যম বেছে নিন</h2>
+        <h2 id="authModalTitle">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/></svg>
+          লগইন মাধ্যম নির্বাচন করুন
+        </h2>
         <button class="modal-close" id="closeAuthModalBtn" type="button" aria-label="বন্ধ করুন">&times;</button>
       </div>
       <div class="modal-body">
+        <p style="font-size:0.83rem; color:var(--text-muted);">ভিডিও দেখতে লগইন লাগে না। আপলোড বা পাবলিশ করতে নিচের যেকোনো মাধ্যম ব্যবহার করুন:</p>
         <div class="auth-feedback" id="authFeedbackBox"></div>
 
         <div class="auth-provider-grid">
           <button type="button" class="provider-btn" id="googleLoginBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64C4.57 19.74 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.76A5.99 5.99 0 0 1 6 12c0-.61.11-1.2.3-1.76V7.6H2.89A9.97 9.97 0 0 0 2 12c0 1.61.39 3.13 1.08 4.4l3.22-2.64z"/><path fill="#FBBC05" d="M12 6.04c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 3 14.75 2 12 2 8.01 2 4.57 4.26 2.89 7.6l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"/></svg>
-            Google লগইন
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64C4.57 19.74 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.76A5.99 5.99 0 0 1 6 12c0-.61.11-1.2.3-1.76V7.6H2.89A9.97 9.97 0 0 0 2 12c0 1.61.39 3.13 1.08 4.4l3.22-2.64z"/><path fill="#FBBC05" d="M12 6.04c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 3 14.75 2 12 2 8.01 2 4.57 4.26 2.89 7.6l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"/></svg>
+            Google দিয়ে লগইন
           </button>
           <button type="button" class="provider-btn facebook" id="facebookLoginBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook লগইন
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook দিয়ে লগইন
           </button>
         </div>
 
         <div class="auth-section-box">
           <div class="auth-section-title">
-            <span>Telegram লগইন</span>
-            <span id="telegramConfigStatus" style="font-size:0.71rem; color:var(--muted);"></span>
+            <span style="display:flex; align-items:center; gap:7px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.538-.194 1.006.131.832.942z"/></svg>
+              Telegram লগইন
+            </span>
+            <span id="telegramConfigStatus" style="font-size:0.72rem; color:var(--text-muted);"></span>
           </div>
           <div id="telegramWidgetContainer"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" class="form-input" id="telegramHandleInput" placeholder="@username বা নাম" style="flex:1; min-width:160px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="telegramQuickLoginBtn">চালু করুন</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="telegramQuickLoginBtn">Telegram চালু করুন</button>
           </div>
         </div>
 
         <div class="auth-section-box">
-          <div class="auth-section-title"><span>ইমেইল বা সরাসরি নাম দিয়ে প্রবেশ</span></div>
+          <div class="auth-section-title"><span>ইমেইল ও পাসওয়ার্ড (অথবা সরাসরি নাম)</span></div>
           <div class="form-row-2">
-            <input type="email" class="form-input" id="emailAuthInput" placeholder="ইমেইল">
+            <input type="email" class="form-input" id="emailAuthInput" placeholder="ইমেইল (example@mail.com)">
             <input type="password" class="form-input" id="passwordAuthInput" placeholder="পাসওয়ার্ড (৬+ অক্ষর)">
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-primary btn-sm" id="emailSignInBtn" style="flex:1;">ইমেইল লগইন</button>
             <button type="button" class="btn btn-secondary btn-sm" id="emailRegisterBtn" style="flex:1;">নতুন অ্যাকাউন্ট</button>
           </div>
-          <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="border-top:1px dashed var(--border-color); padding-top:9px; display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" class="form-input" id="guestNameInput" placeholder="আপনার নাম লিখুন..." style="flex:1; min-width:160px;">
             <button type="button" class="btn btn-secondary btn-sm" id="guestLoginBtn">দ্রুত প্রবেশ</button>
           </div>
@@ -1075,33 +1363,17 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import {
-      getAuth, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, signInAnonymously,
-      updateProfile, onAuthStateChanged, signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, getDocFromServer, onSnapshot,
-      query, where, limit, doc, deleteDoc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import {
-      getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+  <footer>
+    <p>StreamVault &bull; অল-ইন-ওয়ান ভিডিও আপলোডার ও প্লেয়ার &bull; সর্বোচ্চ ১ জিবি</p>
+  </footer>
 
-    const MAX_FILE_SIZE_BYTES = 1073741824; // 1 GB
+  <script>
+    const MAX_FILE_SIZE_BYTES = 1073741824;
     const AUTH_SESSION_STORAGE_KEY = 'streamvault_custom_user_v1';
-    const CATEGORIES = [
-      'টিউটোরিয়াল',
-      'প্রযুক্তি',
-      'বিনোদন ও ফিল্ম',
-      'মিউজিক',
-      'গেমিং ও ভ্লগ',
-      'অন্যান্য'
-    ];
+    const CATEGORIES = ['টিউটোরিয়াল', 'প্রযুক্তি', 'বিনোদন ও ফিল্ম', 'মিউজিক', 'গেমিং ও ভ্লগ', 'অন্যান্য'];
     const OperationType = { CREATE: 'create', DELETE: 'delete', LIST: 'list' };
 
+    let fbMod = null;
     let firebaseAuth = null;
     let firebaseDb = null;
     let firebaseStorage = null;
@@ -1124,6 +1396,7 @@
     let initialLoadCompleted = false;
     let activeStudioTab = 'library';
     let currentPlayingVideo = null;
+    let hasBackendApi = false;
 
     const $ = (id) => document.getElementById(id);
     const mainVideo = $('mainVideo');
@@ -1167,9 +1440,20 @@
       const container = $('toastContainer');
       const toast = document.createElement('div');
       toast.className = `toast ${type}`;
-      toast.textContent = message;
+      const color = type === 'success' ? '#10b981' : type === 'error' ? '#f43f5e' : '#60a5fa';
+      const icon = type === 'success'
+        ? '<polyline points="20 6 9 17 4 12"></polyline>'
+        : type === 'error'
+          ? '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>'
+          : '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>';
+      toast.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" style="flex-shrink:0">${icon}</svg><span></span>`;
+      toast.querySelector('span').textContent = message;
       container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3500);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
     }
 
     function escapeHtml(str) {
@@ -1190,6 +1474,8 @@
       const sec = Math.round(seconds);
       const m = Math.floor(sec / 60);
       const s = sec % 60;
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
@@ -1197,7 +1483,11 @@
       const user = firebaseAuth?.currentUser;
       console.error('Firestore Error:', JSON.stringify({
         error: error?.message || String(error),
-        uid: user?.uid || null,
+        authInfo: {
+          userId: user?.uid || null,
+          email: user?.email || null,
+          isAnonymous: user?.isAnonymous ?? null
+        },
         operationType,
         path
       }));
@@ -1209,9 +1499,9 @@
         userId: 'system',
         uploaderName: 'অফিসিয়াল ডেমো',
         visibility: 'public',
-        title: 'Big Buck Bunny (ডেমো ভিডিও)',
+        title: 'Big Buck Bunny (অফিসিয়াল ডেমো ভিডিও)',
         category: 'বিনোদন ও ফিল্ম',
-        desc: 'ওপেন সোর্স অ্যানিমেশন ডেমো ভিডিও।',
+        desc: 'ওপেন সোর্স অ্যানিমেশন ডেমো ভিডিও। আপনার নিজস্ব ভিডিও আপলোড করতে "আপলোড" ট্যাব ব্যবহার করুন।',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
         sizeFormatted: '158.40 MB',
         sizeBytes: 166099500,
@@ -1288,25 +1578,45 @@
       authFeedbackBox.innerHTML = message || '';
     }
 
+    function formatAuthErrorMessage(err, providerName) {
+      const code = err?.code || '';
+      if (code === 'auth/operation-not-allowed') {
+        return `Firebase Console-এ <strong>${providerName}</strong> এখনও চালু নেই। বিকল্প হিসেবে নিচের <strong>Telegram বা দ্রুত নাম</strong> ব্যবহার করুন।`;
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return `এই ডোমেইন (${escapeHtml(window.location.hostname)}) Firebase Authorized Domains-এ যুক্ত নেই। বিকল্প হিসেবে <strong>Telegram বা দ্রুত প্রবেশ</strong> ব্যবহার করুন।`;
+      }
+      if (code === 'auth/popup-blocked') return 'ব্রাউজার পপ-আপ ব্লক করেছে। অনুগ্রহ করে পপ-আপ অনুমতি দিন।';
+      if (code === 'auth/popup-closed-by-user') return 'লগইন উইন্ডো বন্ধ করা হয়েছে।';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
+      }
+      return escapeHtml(err?.message || 'লগইন ব্যর্থ হয়েছে।');
+    }
+
     function openAuthModal(hint = '') {
       setAuthFeedback(hint, hint ? 'info' : '');
       authModal.classList.add('open');
-      fetch('/api/auth/config').then((r) => r.json()).then((cfg) => {
-        if (cfg.telegramEnabled && cfg.telegramBotUsername) {
-          $('telegramConfigStatus').textContent = 'বট সক্রিয়';
-          const box = $('telegramWidgetContainer');
-          box.innerHTML = '';
-          const s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://telegram.org/js/telegram-widget.js?22';
-          s.setAttribute('data-telegram-login', cfg.telegramBotUsername);
-          s.setAttribute('data-size', 'medium');
-          s.setAttribute('data-onauth', 'onTelegramAuth(user)');
-          box.appendChild(s);
-        } else {
-          $('telegramConfigStatus').textContent = 'কুইক মোড';
-        }
-      }).catch(() => {});
+      if (hasBackendApi) {
+        fetch('/api/auth/config').then((r) => r.json()).then((cfg) => {
+          if (cfg.telegramEnabled && cfg.telegramBotUsername) {
+            $('telegramConfigStatus').textContent = 'বট সক্রিয়';
+            const box = $('telegramWidgetContainer');
+            box.innerHTML = '';
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://telegram.org/js/telegram-widget.js?22';
+            s.setAttribute('data-telegram-login', cfg.telegramBotUsername);
+            s.setAttribute('data-size', 'medium');
+            s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+            box.appendChild(s);
+          } else {
+            $('telegramConfigStatus').textContent = 'কুইক মোড';
+          }
+        }).catch(() => {});
+      } else {
+        $('telegramConfigStatus').textContent = 'কুইক মোড';
+      }
     }
 
     function loginWithLocalProfile(name, provider) {
@@ -1321,6 +1631,7 @@
     }
 
     window.onTelegramAuth = async (tgUser) => {
+      if (!hasBackendApi) return;
       try {
         const res = await fetch('/api/auth/telegram', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tgUser)
@@ -1338,10 +1649,10 @@
     };
 
     async function ensureFirebaseAuthSession() {
-      if (!firebaseAuth) return null;
+      if (!fbMod || !firebaseAuth) return null;
       if (firebaseAuth.currentUser) return firebaseAuth.currentUser;
       try {
-        const cred = await signInAnonymously(firebaseAuth);
+        const cred = await fbMod.signInAnonymously(firebaseAuth);
         firebaseUser = cred.user;
         return cred.user;
       } catch {
@@ -1379,63 +1690,90 @@
       if (!mainVideo.getAttribute('data-loaded') && playlist.length > 0) loadVideo(playlist[0], false);
     }
 
-    async function fetchServerPublicVideos() {
+    async function fetchBackendStatusAndVideos() {
+      if (window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io')) {
+        hasBackendApi = false;
+        rebuildMergedPlaylist();
+        return;
+      }
       try {
         const res = await fetch('/api/public-videos');
-        if (res.ok) {
+        const ctype = res.headers.get('content-type') || '';
+        if (res.ok && ctype.includes('application/json')) {
+          hasBackendApi = true;
           const data = await res.json();
           serverPublicVideos = Array.isArray(data.videos) ? data.videos : [];
+        } else {
+          hasBackendApi = false;
         }
-      } catch { /* ignore */ }
+      } catch {
+        hasBackendApi = false;
+      }
       rebuildMergedPlaylist();
+    }
+
+    async function initFirebaseSafely() {
+      try {
+        const [appMod, authMod, fsMod, stMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js")
+        ]);
+        fbMod = { ...appMod, ...authMod, ...fsMod, ...stMod };
+
+        const app = fbMod.initializeApp(window.firebaseConfig);
+        firebaseAuth = fbMod.getAuth(app);
+        firebaseDb = fbMod.getFirestore(app, window.firebaseConfig.firestoreDatabaseId);
+        firebaseStorage = fbMod.getStorage(app);
+
+        fbMod.getDocFromServer(fbMod.doc(firebaseDb, 'test', 'connection'))
+          .then(() => { homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়'; })
+          .catch((err) => {
+            const msg = err?.message || '';
+            homeFirebaseSyncLabel.textContent = msg.includes('permission') || msg.includes('PERMISSION_DENIED')
+              ? 'Firebase ক্লাউড সক্রিয়' : (hasBackendApi ? 'সার্ভার সিঙ্ক সক্রিয়' : 'অফলাইন / লোকাল মোড');
+          });
+
+        publicUnsubscribe = fbMod.onSnapshot(
+          fbMod.query(fbMod.collection(firebaseDb, 'videos'), fbMod.where('visibility', '==', 'public'), fbMod.limit(50)),
+          (snap) => {
+            firestorePublicVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়';
+            rebuildMergedPlaylist();
+          },
+          (err) => {
+            handleFirestoreError(err, OperationType.LIST, 'videos(public)');
+            rebuildMergedPlaylist();
+          }
+        );
+
+        fbMod.onAuthStateChanged(firebaseAuth, (user) => {
+          firebaseUser = user;
+          updateAuthUI();
+          if (privateUnsubscribe) { privateUnsubscribe(); privateUnsubscribe = null; }
+          if (!user?.uid) { firestorePrivateVideos = []; rebuildMergedPlaylist(); return; }
+          privateUnsubscribe = fbMod.onSnapshot(
+            fbMod.query(fbMod.collection(firebaseDb, 'videos'), fbMod.where('userId', '==', user.uid), fbMod.limit(50)),
+            (snap) => { firestorePrivateVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() })); rebuildMergedPlaylist(); },
+            (err) => { handleFirestoreError(err, OperationType.LIST, 'videos(owner)'); }
+          );
+        });
+      } catch (err) {
+        console.warn('Firebase CDN load skipped:', err);
+        homeFirebaseSyncLabel.textContent = hasBackendApi ? 'সার্ভার মোড' : 'ডেমো মোড';
+        rebuildMergedPlaylist();
+      }
     }
 
     function initApp() {
       initCategoriesUI();
       try { customSessionUser = JSON.parse(localStorage.getItem(AUTH_SESSION_STORAGE_KEY) || 'null'); } catch { customSessionUser = null; }
       updateAuthUI();
-      fetchServerPublicVideos();
-
-      try {
-        const app = initializeApp(window.firebaseConfig);
-        firebaseAuth = getAuth(app);
-        firebaseDb = getFirestore(app, window.firebaseConfig.firestoreDatabaseId);
-        firebaseStorage = getStorage(app);
-
-        getDocFromServer(doc(firebaseDb, 'test', 'connection'))
-          .then(() => { homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়'; })
-          .catch((err) => {
-            const msg = err?.message || '';
-            homeFirebaseSyncLabel.textContent = msg.includes('permission') || msg.includes('PERMISSION_DENIED')
-              ? 'Firebase ক্লাউড সক্রিয়' : 'সার্ভার সিঙ্ক সক্রিয়';
-          });
-
-        publicUnsubscribe = onSnapshot(
-          query(collection(firebaseDb, 'videos'), where('visibility', '==', 'public'), limit(50)),
-          (snap) => {
-            firestorePublicVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            homeFirebaseSyncLabel.textContent = 'Firebase ক্লাউড সক্রিয়';
-            rebuildMergedPlaylist();
-          },
-          (err) => { handleFirestoreError(err, OperationType.LIST, 'videos(public)'); }
-        );
-
-        onAuthStateChanged(firebaseAuth, (user) => {
-          firebaseUser = user;
-          updateAuthUI();
-          if (privateUnsubscribe) { privateUnsubscribe(); privateUnsubscribe = null; }
-          if (!user?.uid) { firestorePrivateVideos = []; rebuildMergedPlaylist(); return; }
-          privateUnsubscribe = onSnapshot(
-            query(collection(firebaseDb, 'videos'), where('userId', '==', user.uid), limit(50)),
-            (snap) => { firestorePrivateVideos = snap.docs.map((d) => ({ id: d.id, ...d.data() })); rebuildMergedPlaylist(); },
-            (err) => { handleFirestoreError(err, OperationType.LIST, 'videos(owner)'); }
-          );
-        });
-      } catch (err) {
-        console.error('Firebase Init Error:', err);
-        homeFirebaseSyncLabel.textContent = 'সার্ভার মোড';
-        rebuildMergedPlaylist();
-      }
+      fetchBackendStatusAndVideos();
+      initFirebaseSafely();
+      // Guarantee skeleton clears within 3s even on slow/offline GitHub Pages networks
+      setTimeout(() => { if (!initialLoadCompleted) rebuildMergedPlaylist(); }, 3000);
     }
 
     // View & Tab Navigation
@@ -1448,7 +1786,7 @@
         btns[k].classList.toggle('active', k === tab);
         btns[k].setAttribute('aria-selected', k === tab ? 'true' : 'false');
       });
-      $('studioBreadcrumbText').textContent = tab === 'upload' ? 'হোম / ভিডিও আপলোড' : tab === 'terabox' ? 'হোম / Terabox' : 'হোম / ভিডিও প্লেয়ার';
+      $('studioBreadcrumbText').textContent = tab === 'upload' ? 'হোম / ভিডিও আপলোড' : tab === 'terabox' ? 'হোম / Terabox ক্লাউড' : 'হোম / ভিডিও প্লেয়ার';
       updateTopNavHighlight();
     }
 
@@ -1488,7 +1826,7 @@
       $('currentVideoTitle').textContent = item.title || 'ভিডিও';
       $('currentVideoDesc').textContent = item.desc || '';
       $('currentUploaderName').textContent = item.uploaderName || 'কমিউনিটি';
-      $('currentSourceBadge').textContent = item.source || 'সার্ভার';
+      $('currentSourceBadge').textContent = item.source || 'ক্লাউড';
       $('currentSizeBadge').textContent = item.sizeFormatted || '';
       $('currentFormatBadge').textContent = item.category || 'অন্যান্য';
       $('currentVisibilityTag').textContent = item.visibility === 'private' ? 'প্রাইভেট' : 'পাবলিক';
@@ -1561,8 +1899,24 @@
       else if (mainVideo.requestPictureInPicture) mainVideo.requestPictureInPicture().catch(() => {});
     };
     $('fullscreenBtn').onclick = () => {
-      document.fullscreenElement ? document.exitFullscreen?.() : cinemaContainer.requestFullscreen?.();
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else (cinemaContainer.requestFullscreen || cinemaContainer.webkitRequestFullscreen)?.call(cinemaContainer);
     };
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (authModal.classList.contains('open')) {
+        if (e.key === 'Escape') authModal.classList.remove('open');
+        return;
+      }
+      if (currentView !== 'watch') return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); $('skipBackBtn').click(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); $('skipFwdBtn').click(); }
+      else if (e.key === 'f' || e.key === 'F') { $('fullscreenBtn').click(); }
+      else if (e.key === 'm' || e.key === 'M') { $('muteToggleBtn').click(); }
+    });
 
     $('copyShareLinkBtn').onclick = async () => {
       const target = currentPlayingVideo || playlist[0];
@@ -1599,18 +1953,20 @@
       const user = getActiveUser();
       if (!user) return showToast('মুছে ফেলার জন্য লগইন প্রয়োজন।', 'info');
       try {
-        if (firebaseDb && firebaseUser && item.userId === firebaseUser.uid) {
-          await deleteDoc(doc(firebaseDb, 'videos', item.id)).catch((err) => {
+        if (fbMod && firebaseDb && firebaseUser && item.userId === firebaseUser.uid) {
+          await fbMod.deleteDoc(fbMod.doc(firebaseDb, 'videos', item.id)).catch((err) => {
             handleFirestoreError(err, OperationType.DELETE, `videos/${item.id}`);
           });
         }
-        if (item.storagePath && firebaseStorage && firebaseUser) {
-          deleteObject(storageRef(firebaseStorage, item.storagePath)).catch(() => {});
+        if (fbMod && item.storagePath && firebaseStorage && firebaseUser) {
+          fbMod.deleteObject(fbMod.ref(firebaseStorage, item.storagePath)).catch(() => {});
         }
-        await fetch(`/api/public-videos/${encodeURIComponent(item.id)}`, {
-          method: 'DELETE', headers: { 'x-user-id': item.userId || user.uid }
-        }).catch(() => {});
-        await fetchServerPublicVideos();
+        if (hasBackendApi) {
+          await fetch(`/api/public-videos/${encodeURIComponent(item.id)}`, {
+            method: 'DELETE', headers: { 'x-user-id': item.userId || user.uid }
+          }).catch(() => {});
+          await fetchBackendStatusAndVideos();
+        }
         showToast('ভিডিওটি মুছে ফেলা হয়েছে।', 'success');
       } catch {
         showToast('ভিডিও মুছতে সমস্যা হয়েছে।', 'error');
@@ -1653,7 +2009,8 @@
           <div class="home-card-thumb">
             ${item.thumbnail
               ? `<img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer">`
-              : `<div class="home-card-fallback"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>`}
+              : `<div class="home-card-fallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span style="font-size:0.74rem; color:#cbd5e1;">${escapeHtml(item.category || 'ভিডিও')}</span></div>`}
+            <div class="home-card-play-overlay"><div class="home-card-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
             <span class="home-card-duration">${escapeHtml(item.duration || 'ভিডিও')}</span>
           </div>
           <div class="home-card-body">
@@ -1661,7 +2018,7 @@
             <div class="home-card-meta-line">${escapeHtml(item.uploaderName || 'কমিউনিটি')} &middot; ${escapeHtml(item.category || 'অন্যান্য')} &middot; ${escapeHtml(item.sizeFormatted || '')}</div>
             <div class="home-card-footer">
               <span>${item.visibility === 'private' ? 'প্রাইভেট' : 'পাবলিক'} &middot; ${escapeHtml(dateLabel)}</span>
-              <div>
+              <div class="home-card-actions">
                 <button type="button" class="btn-icon-sm home-share-btn" aria-label="শেয়ার লিংক কপি">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
                 </button>
@@ -1674,7 +2031,7 @@
         if (img) {
           img.onerror = () => img.replaceWith(Object.assign(document.createElement('div'), {
             className: 'home-card-fallback',
-            innerHTML: '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+            innerHTML: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
           }));
         }
 
@@ -1805,6 +2162,7 @@
 
     const dropzone = $('dropzoneArea');
     dropzone.onclick = () => videoFileInput.click();
+    dropzone.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); videoFileInput.click(); } };
     dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
     dropzone.ondragleave = () => dropzone.classList.remove('dragover');
     dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleIncomingFile(e.dataTransfer?.files?.[0]); };
@@ -1823,9 +2181,13 @@
           if (ev.lengthComputable) onProgress((ev.loaded / ev.total) * 100, ev.loaded, ev.total, ev.loaded / Math.max(0.2, (Date.now() - t0) / 1000));
         };
         xhr.onload = () => {
-          const data = JSON.parse(xhr.responseText || '{}');
-          if (xhr.status >= 200 && xhr.status < 300 && data.url) resolve(data);
-          else reject(new Error(data.error || 'আপলোড ব্যর্থ হয়েছে।'));
+          try {
+            const data = JSON.parse(xhr.responseText || '{}');
+            if (xhr.status >= 200 && xhr.status < 300 && data.url) resolve(data);
+            else reject(new Error(data.error || 'আপলোড ব্যর্থ হয়েছে।'));
+          } catch {
+            reject(new Error('সার্ভার রেসপন্স পাওয়া যায়নি।'));
+          }
         };
         xhr.onerror = () => reject(new Error('নেটওয়ার্ক ত্রুটি।'));
         xhr.send(file);
@@ -1833,9 +2195,9 @@
     }
 
     async function uploadToFirebaseStorage(file, uid, onProgress) {
-      if (!firebaseStorage || !firebaseUser) throw new Error('Storage unavailable');
+      if (!fbMod || !firebaseStorage || !firebaseUser) throw new Error('Storage unavailable');
       const pathKey = `videos/${uid}/${Date.now()}_${(file.name || 'video.mp4').replace(/[^a-zA-Z0-9_.\-]/g, '_')}`;
-      const task = uploadBytesResumable(storageRef(firebaseStorage, pathKey), file, { contentType: file.type || 'video/mp4' });
+      const task = fbMod.uploadBytesResumable(fbMod.ref(firebaseStorage, pathKey), file, { contentType: file.type || 'video/mp4' });
       return new Promise((resolve, reject) => {
         let settled = false;
         const t0 = Date.now();
@@ -1843,7 +2205,7 @@
           if (!settled && task.snapshot.bytesTransferred === 0) {
             settled = true; try { task.cancel(); } catch {} reject(new Error('Storage timeout'));
           }
-        }, 5000);
+        }, 6000);
         task.on('state_changed',
           (snap) => {
             if (snap.bytesTransferred > 0) clearTimeout(stall);
@@ -1855,7 +2217,7 @@
             clearTimeout(stall);
             if (!settled) {
               settled = true;
-              try { resolve({ url: await getDownloadURL(task.snapshot.ref), storagePath: pathKey, usedFirebase: true }); }
+              try { resolve({ url: await fbMod.getDownloadURL(task.snapshot.ref), storagePath: pathKey, usedFirebase: true }); }
               catch (e) { reject(e); }
             }
           }
@@ -1888,12 +2250,15 @@
         await ensureFirebaseAuthSession();
         const uid = firebaseUser?.uid || activeUser.uid;
         let uploaded = null;
-        if (firebaseStorage && firebaseUser) {
+        if (fbMod && firebaseStorage && firebaseUser) {
           try { uploaded = await uploadToFirebaseStorage(selectedFile, uid, setProg); } catch { uploaded = null; }
         }
-        if (!uploaded) {
+        if (!uploaded && hasBackendApi) {
           const s = await uploadToServer(selectedFile, setProg);
           uploaded = { url: s.url, storagePath: '', usedFirebase: false };
+        }
+        if (!uploaded) {
+          throw new Error('Firebase Storage অথবা সার্ভার সক্রিয় নয়। অনুগ্রহ করে Firebase Console-এ Storage/Auth চালু করুন।');
         }
 
         const payload = {
@@ -1914,22 +2279,22 @@
         };
 
         let savedId = `vid_${Date.now()}`;
-        if (firebaseDb && firebaseUser) {
+        if (fbMod && firebaseDb && firebaseUser) {
           try {
-            const docRef = await addDoc(collection(firebaseDb, 'videos'), { ...payload, createdAt: serverTimestamp() });
+            const docRef = await fbMod.addDoc(fbMod.collection(firebaseDb, 'videos'), { ...payload, createdAt: fbMod.serverTimestamp() });
             savedId = docRef.id;
           } catch (err) {
             handleFirestoreError(err, OperationType.CREATE, 'videos');
           }
         }
-        if (visibility === 'public') {
+        if (visibility === 'public' && hasBackendApi) {
           await fetch('/api/public-videos', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id: savedId, ...payload })
           });
+          await fetchBackendStatusAndVideos();
         }
 
-        await fetchServerPublicVideos();
         showToast('ভিডিও সফলভাবে হোম পেজে আপলোড হয়েছে!', 'success');
         uploadProgressBox.style.display = 'none';
         videoTitleInput.value = '';
@@ -1947,16 +2312,21 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         showToast(err.message || 'আপলোড ব্যর্থ হয়েছে।', 'error');
+        uploadProgressBox.style.display = 'none';
         startUploadBtn.disabled = false;
       }
     };
 
     // Terabox
     $('teraboxFetchBtn').onclick = async () => {
+      if (!hasBackendApi) {
+        $('teraboxResults').innerHTML = '<div style="color:#fbbf24; text-align:center; padding:16px; font-size:0.82rem;">GitHub Pages-এ Terabox সার্ভার প্রক্সি নেই; সরাসরি ভিডিও আপলোড অথবা অ্যাপ সার্ভার ব্যবহার করুন।</div>';
+        return;
+      }
       const url = $('teraboxUrlInput').value.trim();
       if (!url) return showToast('Terabox লিংক দিন।', 'info');
       const resBox = $('teraboxResults');
-      resBox.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted);">খোঁজা হচ্ছে...</div>';
+      resBox.innerHTML = '<div style="text-align:center; padding:16px; color:var(--text-muted);">খোঁজা হচ্ছে...</div>';
       try {
         const res = await fetch('/api/terabox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
         const data = await res.json();
@@ -1985,12 +2355,14 @@
               source: 'Terabox', duration: 'ভিডিও', thumbnail: item.thumbs?.url1 || ''
             };
             let savedId = `tb_${Date.now()}`;
-            if (firebaseDb && firebaseUser) {
-              try { savedId = (await addDoc(collection(firebaseDb, 'videos'), { ...payload, createdAt: serverTimestamp() })).id; }
+            if (fbMod && firebaseDb && firebaseUser) {
+              try { savedId = (await fbMod.addDoc(fbMod.collection(firebaseDb, 'videos'), { ...payload, createdAt: fbMod.serverTimestamp() })).id; }
               catch (e) { handleFirestoreError(e, OperationType.CREATE, 'videos'); }
             }
-            await fetch('/api/public-videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: savedId, ...payload }) });
-            await fetchServerPublicVideos();
+            if (hasBackendApi) {
+              await fetch('/api/public-videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: savedId, ...payload }) });
+              await fetchBackendStatusAndVideos();
+            }
             showToast('Terabox ভিডিও হোম পেজে যুক্ত হয়েছে!', 'success');
             setView('home');
           };
@@ -2006,46 +2378,50 @@
     $('closeAuthModalBtn').onclick = () => authModal.classList.remove('open');
     authModal.onclick = (e) => { if (e.target === authModal) authModal.classList.remove('open'); };
     $('logoutBtn').onclick = async () => {
-      if (firebaseUser && firebaseAuth) await signOut(firebaseAuth).catch(() => {});
+      if (fbMod && firebaseUser && firebaseAuth) await fbMod.signOut(firebaseAuth).catch(() => {});
       customSessionUser = null;
       localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
       updateAuthUI();
       showToast('লগআউট করা হয়েছে।', 'info');
     };
     $('googleLoginBtn').onclick = async () => {
+      if (!fbMod || !firebaseAuth) return setAuthFeedback('Firebase সংযুক্ত হয়নি। নিচের দ্রুত প্রবেশ ব্যবহার করুন।', 'error');
       try {
-        const res = await signInWithPopup(firebaseAuth, new GoogleAuthProvider());
+        const res = await fbMod.signInWithPopup(firebaseAuth, new fbMod.GoogleAuthProvider());
         customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
         authModal.classList.remove('open');
         showToast(`স্বাগতম, ${res.user.displayName || 'ব্যবহারকারী'}!`, 'success');
-      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+      } catch (err) { setAuthFeedback(formatAuthErrorMessage(err, 'Google'), 'error'); }
     };
     $('facebookLoginBtn').onclick = async () => {
+      if (!fbMod || !firebaseAuth) return setAuthFeedback('Firebase সংযুক্ত হয়নি। নিচের দ্রুত প্রবেশ ব্যবহার করুন।', 'error');
       try {
-        const res = await signInWithPopup(firebaseAuth, new FacebookAuthProvider());
+        const res = await fbMod.signInWithPopup(firebaseAuth, new fbMod.FacebookAuthProvider());
         customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
         authModal.classList.remove('open');
         showToast(`স্বাগতম, ${res.user.displayName || 'ব্যবহারকারী'}!`, 'success');
-      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+      } catch (err) { setAuthFeedback(formatAuthErrorMessage(err, 'Facebook'), 'error'); }
     };
     $('telegramQuickLoginBtn').onclick = () => loginWithLocalProfile($('telegramHandleInput').value, 'telegram');
     $('emailSignInBtn').onclick = async () => {
+      if (!fbMod || !firebaseAuth) return setAuthFeedback('Firebase সংযুক্ত হয়নি।', 'error');
       try {
-        await signInWithEmailAndPassword(firebaseAuth, $('emailAuthInput').value.trim(), $('passwordAuthInput').value);
+        await fbMod.signInWithEmailAndPassword(firebaseAuth, $('emailAuthInput').value.trim(), $('passwordAuthInput').value);
         customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
         authModal.classList.remove('open');
         showToast('ইমেইল লগইন সফল!', 'success');
-      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+      } catch (err) { setAuthFeedback(formatAuthErrorMessage(err, 'Email/Password'), 'error'); }
     };
     $('emailRegisterBtn').onclick = async () => {
+      if (!fbMod || !firebaseAuth) return setAuthFeedback('Firebase সংযুক্ত হয়নি।', 'error');
       try {
         const email = $('emailAuthInput').value.trim();
-        const cred = await createUserWithEmailAndPassword(firebaseAuth, email, $('passwordAuthInput').value);
-        await updateProfile(cred.user, { displayName: email.split('@')[0] });
+        const cred = await fbMod.createUserWithEmailAndPassword(firebaseAuth, email, $('passwordAuthInput').value);
+        await fbMod.updateProfile(cred.user, { displayName: email.split('@')[0] });
         customSessionUser = null; localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
         authModal.classList.remove('open');
         showToast('অ্যাকাউন্ট তৈরি ও লগইন সফল!', 'success');
-      } catch (err) { setAuthFeedback(escapeHtml(err.message), 'error'); }
+      } catch (err) { setAuthFeedback(formatAuthErrorMessage(err, 'Email/Password'), 'error'); }
     };
     $('guestLoginBtn').onclick = () => loginWithLocalProfile($('guestNameInput').value || 'কমিউনিটি ব্যবহারকারী', 'guest');
 
